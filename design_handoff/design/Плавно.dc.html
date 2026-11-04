@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-f825b01e-a278-49d4-9adb-ac6f313c1c71/styles.css">
+<script src="_ds/organic-f825b01e-a278-49d4-9adb-ac6f313c1c71/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#c8f7b0}
+a:hover{color:var(--color-accent-800)}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--color-neutral-300);padding:32px;font-family:var(--font-body);color:var(--color-text);box-sizing:border-box">
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" hint-size="412px,892px">
+<div style="height:100%;position:relative;display:flex;flex-direction:column;overflow:hidden;color:var(--color-text);--color-text:#ffffff;--color-surface:rgba(255,255,255,0.10);--color-divider:rgba(255,255,255,0.20);--color-neutral-200:rgba(255,255,255,0.12);--color-neutral-300:rgba(255,255,255,0.16);--shadow-sm:0 8px 32px rgba(0,0,0,0.12);--shadow-md:0 8px 32px rgba(0,0,0,0.14);--shadow-lg:0 14px 40px rgba(0,0,0,0.18);--card-blur:blur(22px);--card-border:1px solid rgba(255,255,255,0.20);--card-radius:24px;--kicker-transform:none;--kicker-spacing:0;--font-heading:'Unbounded',system-ui,sans-serif;background:{{ bgCss }};background-size:cover;background-position:center;background-repeat:no-repeat">
+
+<button type="button" onClick="{{ toggleBgMenu }}" aria-label="Сменить фон" style="position:absolute;top:16px;right:24px;z-index:6;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.28);box-shadow:0 4px 16px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-size:15px;line-height:1">✨</button>
+<div style="position:absolute;top:56px;right:24px;z-index:6;font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.72);pointer-events:none;width:38px;display:flex;justify-content:center;white-space:nowrap;overflow:visible">дизайн</div>
+
+<sc-if value="{{ bgMenuOpen }}">
+<div style="position:absolute;top:72px;right:16px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+  <sc-for list="{{ bgSwatches }}" as="sw" hint-placeholder-count="5">
+    <button type="button" onClick="{{ sw.onSelect }}" aria-label="{{ sw.label }}" style="width:38px;height:38px;border-radius:50%;background:{{ sw.css }};background-size:cover;background-position:center;border:2px solid {{ sw.borderColor }};box-shadow:0 4px 14px rgba(0,0,0,0.25);cursor:pointer;padding:0"></button>
+  </sc-for>
+  <button type="button" onClick="{{ openCustomBgPicker }}" aria-label="Своё фото" style="width:38px;height:38px;border-radius:50%;background:{{ customSwatchCss }};background-size:cover;background-position:center;border:2px solid {{ customBorderColor }};box-shadow:0 4px 14px rgba(0,0,0,0.25);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px">{{ customSwatchGlyph }}</button>
+  <input id="customBgFileInput" type="file" accept="image/*" onChange="{{ onCustomBgFile }}" style="display:none">
+  <div class="card elev-sm" style="padding:10px 12px;gap:6px;flex-direction:row;align-items:center;width:150px">
+    <span style="font-size:13px;opacity:0.72;white-space:nowrap">Прозрачность</span>
+    <input type="range" min="0" max="1" step="0.05" value="{{ bgOpacityVal }}" onChange="{{ onBgOpacityChange }}" style="flex:1;accent-color:#ffffff">
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+  <div style="flex:none;padding:20px 24px 0">
+    <div style="display:flex;align-items:center;min-height:22px;margin-bottom:14px">
+      <button type="button" class="btn btn-ghost btn-icon" onClick="{{ obBack }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0;visibility:{{ obBackVisibility }}">‹</button>
+    </div>
+    <div style="height:4px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden"><div style="height:100%;background:var(--color-accent);border-radius:999px;width:{{ obProgressPct }}"></div></div>
+  </div>
+  <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none">
+
+    <sc-if value="{{ obStepIs0 }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;text-align:center;gap:18px;box-sizing:border-box">
+      <div style="width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,0.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.25);box-shadow:0 8px 32px rgba(0,0,0,0.12),inset 0 1px 0 rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;flex:none">
+        <span style="font-family:var(--font-heading);font-size:40px;color:#ffffff">Т</span>
+      </div>
+      <h1 style="font-size:34px;margin:0">{{ appName }}</h1>
+      <p style="font-size:15px;opacity:0.72;max-width:280px;margin:0;line-height:1.5">Спокойный трекер веса: смотрит на тренд, а не на цифру одного дня, и подсказывает, когда пора просто продолжать.</p>
+      <button type="button" class="btn btn-primary btn-block" onClick="{{ obNext }}" style="max-width:220px;margin-top:10px">Начать</button>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ obStepIs1 }}">
+    <div style="padding:8px 24px 24px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box">
+      <div><h2 style="font-size:24px;margin:0 0 4px">Входные данные</h2><p style="font-size:13px;opacity:0.72;margin:0">Единицы измерения можно изменить позже в настройках</p></div>
+      <div class="field"><label>Текущий вес</label>
+        <div style="display:flex;gap:8px">
+          <input class="input" type="number" inputmode="decimal" placeholder="70" value="{{ ob_weightInput }}" onChange="{{ setObWeightInput }}" style="flex:1"/>
+          <button type="button" class="btn {{ obUnitWeightKgBtnClass }}" onClick="{{ setObUnitWeightKg }}" style="flex:none;min-width:44px;padding-inline:10px">кг</button>
+          <button type="button" class="btn {{ obUnitWeightLbBtnClass }}" onClick="{{ setObUnitWeightLb }}" style="flex:none;min-width:44px;padding-inline:10px">lb</button>
+        </div>
+        <span style="font-size:13px;opacity:0.72">Можно ввести позже</span>
+      </div>
+      <div class="field"><label>Рост</label>
+        <sc-if value="{{ ob_unitHeightCm }}">
+        <div style="display:flex;gap:8px">
+          <input class="input" type="number" inputmode="decimal" placeholder="170" value="{{ ob_heightCm }}" onChange="{{ setObHeightCm }}" style="flex:1"/>
+          <button type="button" class="btn {{ obUnitHeightCmBtnClass }}" onClick="{{ setObUnitHeightCm }}" style="flex:none;min-width:44px;padding-inline:10px">см</button>
+          <button type="button" class="btn {{ obUnitHeightFtBtnClass }}" onClick="{{ setObUnitHeightFt }}" style="flex:none;min-width:44px;padding-inline:10px">фут</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{ ob_unitHeightFt }}">
+        <div style="display:flex;gap:8px">
+          <input class="input" type="number" inputmode="numeric" placeholder="5" value="{{ ob_heightFt }}" onChange="{{ setObHeightFt }}" style="flex:1"/>
+          <input class="input" type="number" inputmode="numeric" placeholder="7" value="{{ ob_heightIn }}" onChange="{{ setObHeightIn }}" style="flex:1"/>
+          <button type="button" class="btn {{ obUnitHeightCmBtnClass }}" onClick="{{ setObUnitHeightCm }}" style="flex:none;min-width:44px;padding-inline:10px">см</button>
+          <button type="button" class="btn {{ obUnitHeightFtBtnClass }}" onClick="{{ setObUnitHeightFt }}" style="flex:none;min-width:44px;padding-inline:10px">фут</button>
+        </div>
+        </sc-if>
+        <span style="font-size:13px;opacity:0.72">Можно ввести позже</span>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ obStepIs2 }}">
+    <div style="padding:8px 24px 24px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+      <h2 style="font-size:24px;margin:0">Пол и возраст</h2>
+      <div class="field"><label>Пол</label>
+        <div class="seg" style="width:100%">
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ ob_genderF }}" onChange="{{ setObGenderF }}"/>Женский</label>
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ ob_genderM }}" onChange="{{ setObGenderM }}"/>Мужской</label>
+        </div>
+      </div>
+      <div class="field"><label>Дата рождения</label><input class="input" type="date" value="{{ ob_birthDate }}" onChange="{{ setObBirthDate }}"/></div>
+      <div class="field"><label>Имя (необязательно)</label><input class="input" type="text" placeholder="Как вас называть" value="{{ ob_name }}" onChange="{{ setObName }}"/></div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ obStepIs3 }}">
+    <div style="padding:8px 24px 24px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+      <h2 style="font-size:24px;margin:0">Цель</h2>
+      <div class="field"><label>Тип цели</label>
+        <div class="seg" style="width:100%">
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ ob_goalLose }}" onChange="{{ setObGoalLose }}"/>Похудение</label>
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ ob_goalGain }}" onChange="{{ setObGoalGain }}"/>Набор</label>
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ ob_goalMaintain }}" onChange="{{ setObGoalMaintain }}"/>Баланс</label>
+        </div>
+      </div>
+      <sc-if value="{{ obShowGoalWeight }}"><div class="field"><label>Целевой вес ({{ obWeightUnitLabel }})</label><input class="input" type="number" inputmode="decimal" placeholder="65" value="{{ ob_goalWeightInput }}" onChange="{{ setObGoalWeightInput }}"/></div></sc-if>
+      <sc-if value="{{ obBmiWarnShow }}"><p style="font-size:13px;color:#ffe4a8;margin:-8px 0 0;line-height:1.45">{{ obBmiWarnText }}</p></sc-if>
+
+      <sc-if value="{{ ob_goalLose }}">
+      <div class="field"><label>Темп снижения веса</label>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ obPaceTiers }}" as="t" hint-placeholder-count="4">
+            <label class="radio"><input type="radio" checked="{{ t.checked }}" onChange="{{ t.onSelect }}"/><span class="dot"></span>{{ t.label }} — {{ t.kgLabel }} кг/нед{{ t.pctLabel }}</label>
+          </sc-for>
+          <label class="radio"><input type="radio" checked="{{ obPaceCustomChecked }}" onChange="{{ setObPaceCustomMode }}"/><span class="dot"></span>Свой темп</label>
+          <sc-if value="{{ obPaceCustomMode }}"><div style="display:flex;gap:8px;padding-left:26px"><input class="input" type="number" inputmode="decimal" step="0.05" placeholder="0.5" value="{{ ob_paceCustomInput }}" onChange="{{ setObPaceCustomInput }}" style="flex:1;max-width:120px"/><span style="font-size:13px;opacity:0.72;align-self:center">кг/нед{{ obPaceCustomPct }}</span></div></sc-if>
+          <label class="radio"><input type="radio" checked="{{ obPaceNoneChecked }}" onChange="{{ setObPaceNone }}"/><span class="dot"></span>Не указывать</label>
+        </div>
+        <sc-if value="{{ obPaceWarnShow }}"><p style="font-size:13px;color:#ffe4a8;margin:6px 0 0;line-height:1.4">Такой темп может быть слишком быстрым для вашего веса — рекомендуем 0.25–0.5 кг/нед.</p></sc-if>
+        <button type="button" class="btn btn-ghost" onClick="{{ toggleObPaceInfo }}" style="margin-top:8px;padding:0;font-size:13px">Узнать подробнее о темпах →</button>
+        <sc-if value="{{ ob_paceInfoOpen }}">
+          <div class="card elev-sm" style="padding:14px 16px;margin-top:8px;gap:8px">
+            <p style="margin:0;font-size:13px;line-height:1.55;opacity:0.85">Классический ориентир — 0.5–1 кг/нед, это дефицит 500–1000 ккал/день (CDC, NHLBI). Более точно темп зависит от % массы тела: 0.25–0.5% в неделю — если вы уже близки к здоровому весу (риск — потеря мышц, а не скорость); 0.5–0.75% — при умеренном избытке веса (ИМТ 25–30); 0.75–1%+ — при ожирении (ИМТ 30+), обычно под наблюдением врача. При весе 70–100 кг фиксированные 0.25/0.5/0.75 кг/нед примерно совпадают с этими процентами — при меньшем весе тот же темп в кг ощущается организмом сильнее, поэтому мы предупреждаем, если он превышает ~1.5% массы тела.</p>
+          </div>
+        </sc-if>
+      </div>
+      </sc-if>
+      <sc-if value="{{ obShowPaceHidden }}"><p style="font-size:13px;opacity:0.72;margin:0">Темп актуален только при цели «Похудение».</p></sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ obStepIs4 }}">
+    <div style="padding:8px 24px 24px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+      <h2 style="font-size:24px;margin:0">Уровень активности</h2>
+      <p style="font-size:13px;opacity:0.72;margin:0">Нужен для расчёта рекомендуемых калорий</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label class="radio"><input type="radio" checked="{{ ob_actSed }}" onChange="{{ setObActSed }}"/><span class="dot"></span>Малоподвижный образ жизни</label>
+        <label class="radio"><input type="radio" checked="{{ ob_actLight }}" onChange="{{ setObActLight }}"/><span class="dot"></span>Лёгкая активность (1–3 раза/нед)</label>
+        <label class="radio"><input type="radio" checked="{{ ob_actMod }}" onChange="{{ setObActMod }}"/><span class="dot"></span>Умеренная активность (3–5 раз/нед)</label>
+        <label class="radio"><input type="radio" checked="{{ ob_actHigh }}" onChange="{{ setObActHigh }}"/><span class="dot"></span>Высокая активность (6–7 раз/нед)</label>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+  <sc-if value="{{ obShowNavBar }}">
+  <div style="flex:none;padding:12px 24px 26px">
+    <sc-if value="{{ obNextVisible }}"><button type="button" class="btn btn-primary btn-block" onClick="{{ obNext }}" disabled="{{ obNextDisabled }}">Далее</button></sc-if>
+    <sc-if value="{{ obFinishVisible }}"><button type="button" class="btn btn-primary btn-block" onClick="{{ obFinish }}">Начать отслеживание</button></sc-if>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPinlock }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;gap:18px;text-align:center;box-sizing:border-box">
+  <div style="width:64px;height:64px;border-radius:50%;background:var(--color-surface);display:flex;align-items:center;justify-content:center">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+  </div>
+  <h2 style="margin:0;font-size:24px">Введите PIN-код</h2>
+  <input class="input" type="password" inputmode="numeric" maxlength="4" style="text-align:center;font-size:24px;letter-spacing:12px;max-width:160px" value="{{ pinInputValue }}" onChange="{{ setPinInputValue }}"/>
+  <sc-if value="{{ hasPinError }}"><p style="color:#c8f7b0;font-size:13px;margin:0">Неверный PIN-код</p></sc-if>
+  <button type="button" class="btn btn-primary btn-block" style="max-width:220px" onClick="{{ submitPin }}">Войти</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none">
+
+  <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+  <div style="padding:18px 20px 90px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:56px;min-height:44px">
+      <span class="nav-brand" style="margin:0;font-size:15px;min-width:0;line-height:1.3">{{ appName }}</span>
+      <sc-if value="{{ hasStreak }}"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);color:#ffffff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>{{ streakLabel }}</span></sc-if>
+    </div>
+
+    <div class="card elev-md" style="padding:24px;gap:24px;border-radius:32px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:13px;opacity:0.72">Текущий вес</div>
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <div style="font-size:56px;line-height:1;font-family:var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:-0.02em">{{ dashCurrentLabel }}</div>
+          <sc-if value="{{ isNewLow }}"><span style="font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(200,247,176,0.18);border:1px solid rgba(200,247,176,0.45);color:#e4ffd6;box-shadow:0 0 24px rgba(160,255,120,0.45)">✨ Новый минимум</span></sc-if>
+        </div>
+        <div style="font-size:15px;opacity:0.72">{{ dashCurrentBmiLabel }} · {{ ringProgressPct }} пути пройдено</div>
+        <div style="font-size:13px;opacity:0.5">Тренд {{ trendValueLabel }} · сглажен от колебаний воды</div>
+        <sc-if value="{{ showCycleHint }}"><div style="font-size:13px;line-height:1.45;margin-top:8px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.18)">{{ cycleHintText }}</div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div style="font-size:13px;opacity:0.5">Начало · {{ dashStartDateLabel }}</div>
+          <div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ dashStartLabel }}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;opacity:0.5">Цель · {{ dashGoalDateLabel }}</div>
+          <div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ dashGoalLabel }}</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <span style="font-size:13px;opacity:0.72">Прогноз по тренду</span>
+          <span style="font-size:15px;text-align:right">{{ forecastLabel }}</span>
+        </div>
+        <button type="button" onClick="{{ toggleForecastInfo }}" style="align-self:flex-start;background:none;border:none;color:#ffffff;opacity:0.72;font-size:13px;padding:8px 0;min-height:44px;cursor:pointer;font-family:inherit">{{ forecastToggleLabel }}</button>
+        <sc-if value="{{ forecastInfoOpen }}"><p style="margin:0;font-size:13px;line-height:1.5;opacity:0.72">{{ forecastExplain }}</p></sc-if>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;opacity:0.72"><span>Прогресс</span><span>{{ progressPctLabel }}</span></div>
+        <div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:#ffffff;box-shadow:0 0 12px rgba(255,255,255,0.5);width:{{ progressBarWidth }}"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;opacity:0.72;margin-top:4px"><span>Время</span><span>{{ daysLeftLabel }}</span></div>
+        <div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden"><div style="height:100%;border-radius:999px;background:rgba(255,255,255,0.5);width:{{ timeBarWidth }}"></div></div>
+      </div>
+    </div>
+
+    <div class="card elev-sm" style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;font-variant-numeric:tabular-nums">
+      <div><div style="font-size:13px;opacity:0.72">Ср./день</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ avgPerDayLabel }}</div></div>
+      <div><div style="font-size:13px;opacity:0.72">Ср./неделя</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ avgPerWeekLabel }}</div></div>
+      <div><div style="font-size:13px;opacity:0.72">Осталось</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ remainingLabel }}</div></div>
+      <div><div style="font-size:13px;opacity:0.72">Калории/день</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ recCaloriesLabel }}</div></div>
+      <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding-top:2px;border-top:1px solid var(--color-divider)" onClick="{{ goToToolBmi }}">
+        <div><div style="font-size:13px;opacity:0.72;margin-top:8px">ИМТ</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ bmiValueLabel }}</div></div>
+        <span class="tag" style="background:{{ bmiCategoryColor }};color:var(--color-bg)">{{ bmiCategoryLabel }}</span>
+      </div>
+    </div>
+
+    <div class="card elev-sm" style="padding:24px;gap:8px">
+      <div style="font-size:13px;opacity:0.72">Инсайт недели</div>
+      <p style="margin:0;font-size:15px;line-height:1.5">{{ insightText }}</p>
+    </div>
+
+    <sc-if value="{{ hasMonthCmp }}">
+    <div class="card elev-sm" style="padding:14px 18px;flex-direction:row;justify-content:space-around;text-align:center">
+      <div><div class="card-kicker">Этот месяц</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ monthThisLabel }}</div></div>
+      <div><div class="card-kicker">Прошлый месяц</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ monthLastLabel }}</div></div>
+    </div>
+    </sc-if>
+
+    <div class="card elev-sm" style="padding:14px 18px;gap:4px;opacity:0.85">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="card-kicker" style="display:flex;align-items:center;gap:5px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287z"/></svg>ИИ-рекомендации</div>
+        <span class="tag tag-neutral">Скоро</span>
+      </div>
+      <p style="margin:0;font-size:13px">Персональные советы на основе веса, питания и активности.</p>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isGraph }}">
+  <div style="padding:18px 20px 90px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+    <h2 style="margin:0;font-size:24px">График</h2>
+    <div class="seg" style="width:100%">
+      <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ graphTabChart }}" onChange="{{ setGraphTabChart }}"/>График</label>
+      <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ graphTabCalendar }}" onChange="{{ setGraphTabCalendar }}"/>Календарь</label>
+      <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ graphTabList }}" onChange="{{ setGraphTabList }}"/>Журнал</label>
+    </div>
+
+    <sc-if value="{{ graphTabChart }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:6px;overflow-x:auto">
+        <button type="button" onClick="{{ setRangeWeek }}" style="border:none;border-radius:999px;padding:12px 16px;min-height:44px;font-size:13px;font-family:var(--font-body);cursor:pointer;background:{{ range_week_bg }};color:{{ range_week_fg }};flex:none">Неделя</button>
+        <button type="button" onClick="{{ setRangeMonth }}" style="border:none;border-radius:999px;padding:12px 16px;min-height:44px;font-size:13px;font-family:var(--font-body);cursor:pointer;background:{{ range_month_bg }};color:{{ range_month_fg }};flex:none">Месяц</button>
+        <button type="button" onClick="{{ setRange3mo }}" style="border:none;border-radius:999px;padding:12px 16px;min-height:44px;font-size:13px;font-family:var(--font-body);cursor:pointer;background:{{ range_3mo_bg }};color:{{ range_3mo_fg }};flex:none">3 мес</button>
+        <button type="button" onClick="{{ setRangeYear }}" style="border:none;border-radius:999px;padding:12px 16px;min-height:44px;font-size:13px;font-family:var(--font-body);cursor:pointer;background:{{ range_year_bg }};color:{{ range_year_fg }};flex:none">Год</button>
+        <button type="button" onClick="{{ setRangeAll }}" style="border:none;border-radius:999px;padding:12px 16px;min-height:44px;font-size:13px;font-family:var(--font-body);cursor:pointer;background:{{ range_all_bg }};color:{{ range_all_fg }};flex:none">Всё</button>
+      </div>
+      <div class="card elev-sm" style="padding:16px">
+        <sc-if value="{{ chartHasData }}" hint-placeholder-val="{{ true }}">
+          <svg width="100%" height="160" viewBox="0 0 320 160" preserveAspectRatio="none">
+            <sc-if value="{{ showFluctBand }}"><path d="{{ bandPathD }}" fill="var(--color-accent-2-300)" opacity="0.45" stroke="none"/></sc-if>
+            <sc-if value="{{ hasGoalLine }}"><line x1="0" x2="320" y1="{{ goalLineY }}" y2="{{ goalLineY }}" stroke="var(--color-accent-2-700)" stroke-width="1" stroke-dasharray="4,4"/></sc-if>
+            <path d="{{ rawPathD }}" fill="none" stroke="var(--color-neutral-500)" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <sc-if value="{{ showTrendLine }}"><path d="{{ trendPathD }}" fill="none" stroke="var(--color-accent-600)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></sc-if>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-size:13px;opacity:0.72;margin-top:4px"><span>{{ chartDateStartLabel }}</span><span>{{ chartDateEndLabel }}</span></div>
+        </sc-if>
+        <sc-if value="{{ chartEmpty }}"><p style="text-align:center;opacity:0.72;font-size:13px;padding:30px 0;margin:0">Добавьте больше записей, чтобы увидеть график</p></sc-if>
+      </div>
+      <sc-if value="{{ plateauChartActive }}"><div class="card elev-sm" style="padding:12px 16px;background:var(--color-accent-100)"><p style="margin:0;font-size:13px;color:var(--color-accent-800)">{{ plateauChartText }}</p></div></sc-if>
+      <div class="card elev-sm" style="padding:14px 18px;flex-direction:row;justify-content:space-around;text-align:center">
+        <div><div class="card-kicker">Этот месяц</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ monthCompareThis }}</div></div>
+        <div><div class="card-kicker">Прошлый</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ monthCompareLast }}</div></div>
+        <div><div class="card-kicker">Разница</div><div style="font-size:20px;font-family:var(--font-heading);font-variant-numeric:tabular-nums">{{ monthCompareDelta }}</div></div>
+      </div>
+      <div class="card elev-sm" style="padding:14px 18px;gap:6px">
+        <div class="card-kicker">Средний вес по неделям</div>
+        <sc-for list="{{ weeklyRows }}" as="row" hint-placeholder-count="4">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--color-divider);font-size:13px">
+            <span style="opacity:0.72">{{ row.weekLabel }}</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="color:{{ row.deltaColor }}">{{ row.deltaArrow }}</span>{{ row.avgLabel }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ graphTabCalendar }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <button type="button" class="btn btn-ghost btn-icon" onClick="{{ calPrev }}">‹</button>
+        <span style="font-family:var(--font-heading);font-size:15px;text-transform:capitalize">{{ calMonthLabel }}</span>
+        <button type="button" class="btn btn-ghost btn-icon" onClick="{{ calNext }}">›</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">
+        <sc-for list="{{ calWeekdayLabels }}" as="wd" hint-placeholder-count="7"><div style="font-size:13px;opacity:0.72">{{ wd.label }}</div></sc-for>
+        <sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35">
+          <div onClick="{{ c.onSelect }}" style="aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;background:{{ c.bg }};cursor:pointer">{{ c.dayNum }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:12px;font-size:13px;opacity:0.72;justify-content:center;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent-2-300)"></span>По плану</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent-300)"></span>Откат</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-neutral-200)"></span>Нет записи</span>
+      </div>
+      <sc-if value="{{ hasSelectedDayInfo }}"><div class="card elev-sm" style="padding:12px 16px"><p style="margin:0;font-size:13px">{{ selectedDayInfo }}</p></div></sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ graphTabList }}">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <sc-if value="{{ journalEmpty }}"><p style="text-align:center;opacity:0.72;font-size:13px;padding:24px 0">Записей пока нет</p></sc-if>
+      <sc-for list="{{ journalRows }}" as="row" hint-placeholder-count="6">
+        <div class="card elev-sm" style="padding:12px 16px;flex-direction:row;align-items:center;justify-content:space-between;cursor:pointer" onClick="{{ row.onEdit }}">
+          <div>
+            <div style="font-size:13px;font-family:var(--font-heading)">{{ row.dateLabel }}</div>
+            <sc-if value="{{ row.hasMeasure }}"><div style="font-size:13px;opacity:0.72">+ замеры</div></sc-if>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:15px">{{ row.weightLabel }}</div>
+            <sc-if value="{{ row.hasDelta }}"><div style="font-size:13px;color:{{ row.deltaColor }}">{{ row.deltaLabel }}</div></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isTools }}">
+  <div style="padding:18px 20px 90px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+
+    <sc-if value="{{ toolViewIsNull }}" hint-placeholder-val="{{ true }}">
+      <h2 style="margin:0 0 6px;font-size:24px">Инструменты</h2>
+      <div class="card elev-sm" style="padding:14px 16px;flex-direction:row;align-items:center;gap:12px;cursor:pointer" onClick="{{ openToolCalories }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg><span style="flex:1;font-size:15px">Калькулятор калорий и БЖУ</span><span style="opacity:0.5">›</span></div>
+      <div class="card elev-sm" style="padding:14px 16px;flex-direction:row;align-items:center;gap:12px;cursor:pointer" onClick="{{ openToolIdeal }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><span style="flex:1;font-size:15px">Идеальный вес</span><span style="opacity:0.5">›</span></div>
+      <div class="card elev-sm" style="padding:14px 16px;flex-direction:row;align-items:center;gap:12px;cursor:pointer" onClick="{{ openToolBmi }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span style="flex:1;font-size:15px">Анализ ИМТ</span><span style="opacity:0.5">›</span></div>
+      <div class="card elev-sm" style="padding:14px 16px;flex-direction:row;align-items:center;gap:12px;cursor:pointer" onClick="{{ openToolMeasure }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 3 3 21"/><path d="m3 17 4 4"/><path d="m8 12 2 2"/><path d="m12 8 2 2"/><path d="m17 3 4 4"/></svg><span style="flex:1;font-size:15px">Замеры тела</span><span style="opacity:0.5">›</span></div>
+      <div class="card elev-sm" style="padding:14px 16px;flex-direction:row;align-items:center;gap:12px;cursor:pointer" onClick="{{ openToolBeforeAfter }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg><span style="flex:1;font-size:15px">До и после</span><span style="opacity:0.5">›</span></div>
+      <div class="card elev-sm" style="padding:14px 16px;flex-direction:row;align-items:center;gap:12px;cursor:pointer" onClick="{{ openToolExport }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span style="flex:1;font-size:15px">Экспорт данных (CSV)</span><span style="opacity:0.5">›</span></div>
+      <div class="card elev-sm" style="padding:14px 16px;flex-direction:row;align-items:center;gap:12px;cursor:pointer" onClick="{{ openToolSources }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span style="flex:1;font-size:15px">Источники и методики</span><span style="opacity:0.5">›</span></div>
+    </sc-if>
+
+    <sc-if value="{{ toolViewSources }}">
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ closeToolView }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0">‹</button><h2 style="margin:0;font-size:20px">Источники</h2></div>
+      <p style="margin:0;font-size:13px;line-height:1.5;opacity:0.72">На чём основаны расчёты в приложении. Приложение не заменяет консультацию врача.</p>
+      <sc-for list="{{ sourcesList }}" as="src" hint-placeholder-count="6">
+        <a href="{{ src.url }}" target="_blank" rel="noopener" class="card elev-sm" style="padding:16px 20px;gap:4px;text-decoration:none;color:#ffffff">
+          <div style="font-size:13px;opacity:0.5">{{ src.topic }}</div>
+          <div style="font-size:15px;line-height:1.4">{{ src.title }}</div>
+        </a>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{ toolViewCalories }}">
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ closeToolView }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0">‹</button><h2 style="margin:0;font-size:20px">Калории и БЖУ</h2></div>
+      <div class="card elev-sm" style="padding:16px 18px;gap:10px">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span style="opacity:0.72">Базовый обмен (BMR)</span><span>{{ calBmrLabel }}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span style="opacity:0.72">Расход, {{ activityCurrentLabel }}</span><span>{{ calTdeeLabel }}</span></div>
+        <div style="height:1px;background:var(--color-divider)"></div>
+        <div style="display:flex;justify-content:space-between;font-size:15px;font-family:var(--font-heading)"><span>Рекомендуется</span><span style="color:#c8f7b0">{{ calTargetLabel }}</span></div>
+      </div>
+      <div class="field"><label>Соотношение БЖУ</label>
+        <div class="seg" style="width:100%">
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ macroBalanced }}" onChange="{{ setMacroBalanced }}"/>Баланс</label>
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ macroHighProtein }}" onChange="{{ setMacroHighProtein }}"/>Белок</label>
+          <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ macroLowCarb }}" onChange="{{ setMacroLowCarb }}"/>Низкоугл.</label>
+        </div>
+      </div>
+      <div class="card elev-sm" style="padding:14px 18px;flex-direction:row;justify-content:space-around;text-align:center">
+        <div><div class="card-kicker">Белки</div><div style="font-family:var(--font-heading);font-size:15px">{{ proteinGLabel }}</div></div>
+        <div><div class="card-kicker">Жиры</div><div style="font-family:var(--font-heading);font-size:15px">{{ fatGLabel }}</div></div>
+        <div><div class="card-kicker">Углеводы</div><div style="font-family:var(--font-heading);font-size:15px">{{ carbGLabel }}</div></div>
+      </div>
+      <p style="font-size:13px;opacity:0.72;margin:0">Уровень активности меняется в Настройках → Профиль.</p>
+    </sc-if>
+
+    <sc-if value="{{ toolViewIdeal }}">
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ closeToolView }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0">‹</button><h2 style="margin:0;font-size:20px">Идеальный вес</h2></div>
+      <div class="card elev-md" style="padding:24px;text-align:center;gap:6px">
+        <div class="card-kicker" style="text-align:center">По формулам</div>
+        <div style="font-family:var(--font-heading);font-size:32px">{{ idealAvgLabel }}</div>
+        <div style="font-size:13px;opacity:0.72">Здоровый диапазон ИМТ: {{ idealRangeLabel }}</div>
+      </div>
+      <p style="font-size:13px;opacity:0.72;margin:0">Среднее по формулам Devine, Robinson и Miller — ориентир, а не строгая норма: телосложение и мышечная масса сильно на него влияют.</p>
+    </sc-if>
+
+    <sc-if value="{{ toolViewBmi }}">
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ closeToolView }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0">‹</button><h2 style="margin:0;font-size:20px">Индекс массы тела</h2></div>
+      <div class="card elev-md" style="padding:20px;gap:16px">
+        <div style="height:8px;border-radius:999px;background:linear-gradient(90deg,var(--color-neutral-500),var(--color-accent-2-500),var(--color-accent-500),var(--color-accent-900));position:relative">
+          <div style="position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--color-bg);border:3px solid var(--color-text);left:{{ bmiMarkerLeft }};transform:translateX(-50%)"></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-heading);font-size:32px">{{ bmiBigValueLabel }}</div>
+          <div style="font-size:13px;font-weight:600;color:{{ bmiBigCategoryColor }}">{{ bmiBigCategoryLabel }}</div>
+        </div>
+        <div style="display:flex;justify-content:space-around;font-size:13px;opacity:0.72;text-align:center">
+          <div>{{ bmiAgeLabel }}</div><div>{{ bmiHeightLabel }}</div><div>{{ bmiWeightLabel }}</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ bmiTableRows }}" as="row" hint-placeholder-count="8">
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--color-divider)">
+            <span style="width:9px;height:9px;border-radius:50%;background:{{ row.color }};flex:none"></span>
+            <span style="flex:1;font-size:13px;font-weight:{{ row.weight }}">{{ row.label }}</span>
+            <span style="font-size:13px;opacity:0.72">{{ row.range }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ toolViewMeasure }}">
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ closeToolView }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0">‹</button><h2 style="margin:0;font-size:20px">Замеры тела</h2></div>
+      <div class="card elev-sm" style="padding:16px 18px;flex-direction:row;justify-content:space-around;text-align:center">
+        <div><div class="card-kicker">Талия</div><div style="font-family:var(--font-heading);font-size:15px">{{ latestWaistLabel }}</div></div>
+        <div><div class="card-kicker">Грудь</div><div style="font-family:var(--font-heading);font-size:15px">{{ latestChestLabel }}</div></div>
+        <div><div class="card-kicker">Бёдра</div><div style="font-family:var(--font-heading);font-size:15px">{{ latestHipLabel }}</div></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onClick="{{ openMeasureEntry }}">+ Добавить замеры</button>
+      <sc-if value="{{ measureEmpty }}"><p style="text-align:center;opacity:0.72;font-size:13px">Замеров пока нет</p></sc-if>
+      <sc-for list="{{ measureRows }}" as="row" hint-placeholder-count="3">
+        <div class="card elev-sm" style="padding:10px 16px;flex-direction:row;justify-content:space-between"><span style="font-size:13px;opacity:0.72">{{ row.dateLabel }}</span><span style="font-size:13px">{{ row.line }}</span></div>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{ toolViewBeforeAfter }}">
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ closeToolView }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0">‹</button><h2 style="margin:0;font-size:20px">До и после</h2></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><div style="font-size:13px;opacity:0.72;margin-bottom:6px;text-align:center">До</div><image-slot id="ba-before" shape="rounded" radius="20" style="width:100%;height:220px" placeholder="Фото «до»"></image-slot></div>
+        <div style="flex:1"><div style="font-size:13px;opacity:0.72;margin-bottom:6px;text-align:center">После</div><image-slot id="ba-after" shape="rounded" radius="20" style="width:100%;height:220px" placeholder="Фото «после»"></image-slot></div>
+      </div>
+      <p style="font-size:13px;opacity:0.72;margin:0;text-align:center">Фото хранятся только на этом устройстве.</p>
+    </sc-if>
+
+    <sc-if value="{{ toolViewExport }}">
+      <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ closeToolView }}" aria-label="Назад" style="color:#ffffff;font-size:28px;min-width:44px;min-height:44px;padding:0">‹</button><h2 style="margin:0;font-size:20px">Экспорт данных</h2></div>
+      <div class="card elev-md" style="padding:24px;text-align:center;gap:10px">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        <div style="font-size:13px;opacity:0.72">{{ entryCountLabel }} веса готовы к экспорту</div>
+        <button type="button" class="btn btn-primary btn-block" onClick="{{ exportCSVHandler }}">Скачать CSV</button>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSettings }}">
+  <div style="padding:18px 20px 90px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box">
+    <h2 style="margin:0 0 4px;font-size:24px">Настройки</h2>
+
+    <div class="card elev-sm" style="padding:0;overflow:hidden">
+      <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onClick="{{ toggleProfileRow }}">
+        <div><div style="font-size:15px">Профиль</div><div style="font-size:13px;opacity:0.72">{{ profileNameLabel }} · {{ profileGenderAgeLabel }} · {{ profileHeightLabel }}</div></div>
+        <span style="opacity:0.5">›</span>
+      </div>
+      <sc-if value="{{ settingsOpenProfile }}">
+      <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Имя</label><input class="input" value="{{ nameValue }}" onChange="{{ setName }}"/></div>
+        <div class="field"><label>Пол</label><div class="seg" style="width:100%"><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ genderF }}" onChange="{{ setGenderF }}"/>Женский</label><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ genderM }}" onChange="{{ setGenderM }}"/>Мужской</label></div></div>
+        <div class="field"><label>Дата рождения</label><input class="input" type="date" value="{{ birthDateValue }}" onChange="{{ setBirthDate }}"/></div>
+        <div class="field"><label>Рост ({{ heightSettingsUnitLabel }})</label><input class="input" type="number" value="{{ heightSettingsValue }}" onChange="{{ setHeightSettings }}"/></div>
+      </div>
+      </sc-if>
+    </div>
+
+    <div class="card elev-sm" style="padding:0;overflow:hidden">
+      <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onClick="{{ toggleGoalRow }}">
+        <div><div style="font-size:15px">Цель</div><div style="font-size:13px;opacity:0.72">{{ goalTypeSummaryLabel }} · {{ goalWeightSummaryLabel }} · {{ goalPaceSummaryLabel }}</div></div>
+        <span style="opacity:0.5">›</span>
+      </div>
+      <sc-if value="{{ settingsOpenGoal }}">
+      <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px">
+        <div class="seg" style="width:100%"><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ goalLose }}" onChange="{{ setGoalLose }}"/>Похудение</label><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ goalGain }}" onChange="{{ setGoalGain }}"/>Набор</label><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ goalMaintain }}" onChange="{{ setGoalMaintain }}"/>Баланс</label></div>
+        <sc-if value="{{ showGoalWeightSettings }}"><div class="field"><label>Целевой вес</label><input class="input" type="number" value="{{ goalWeightSettingsValue }}" onChange="{{ setGoalWeightSettings }}"/></div></sc-if>
+        <sc-if value="{{ bmiWarnShowSettings }}"><p style="font-size:13px;color:#ffe4a8;margin:0;line-height:1.45">{{ bmiWarnTextSettings }}</p></sc-if>
+        <div class="seg" style="width:100%"><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ paceSlowSet }}" onChange="{{ setPaceSlowSettings }}"/>0.25{{ paceSlowPctSettings }}</label><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ paceMedSet }}" onChange="{{ setPaceMedSettings }}"/>0.5{{ paceMedPctSettings }}</label><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ paceFastSet }}" onChange="{{ setPaceFastSettings }}"/>0.75{{ paceFastPctSettings }}</label></div>
+        <sc-if value="{{ paceWarnShowSettings }}"><p style="font-size:13px;color:#ffe4a8;margin:6px 0 0;line-height:1.4">Такой темп может быть слишком быстрым для вашего веса — рекомендуем 0.25–0.5 кг/нед.</p></sc-if>
+      </div>
+      </sc-if>
+    </div>
+
+    <div class="card elev-sm" style="padding:0;overflow:hidden">
+      <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onClick="{{ toggleUnitsRow }}">
+        <div style="font-size:15px">Единицы измерения</div><span style="opacity:0.5">›</span>
+      </div>
+      <sc-if value="{{ settingsOpenUnits }}">
+      <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Вес</label><div class="seg" style="width:100%"><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ unitWeightKgSet }}" onChange="{{ setUnitWeightKgSettings }}"/>кг</label><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ unitWeightLbSet }}" onChange="{{ setUnitWeightLbSettings }}"/>lb</label></div></div>
+        <div class="field"><label>Рост</label><div class="seg" style="width:100%"><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ unitHeightCmSet }}" onChange="{{ setUnitHeightCmSettings }}"/>см</label><label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" checked="{{ unitHeightFtSet }}" onChange="{{ setUnitHeightFtSettings }}"/>фут/дюйм</label></div></div>
+      </div>
+      </sc-if>
+    </div>
+
+    <div class="card elev-sm" style="padding:0;overflow:hidden">
+      <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onClick="{{ toggleRemindersRow }}">
+        <div style="font-size:15px">Напоминания</div><span style="opacity:0.5">›</span>
+      </div>
+      <sc-if value="{{ settingsOpenReminders }}">
+      <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px">Включить</span><input type="checkbox" checked="{{ remindersOnBool }}" onChange="{{ toggleReminders }}" style="width:18px;height:18px;accent-color:var(--color-accent)"/></div>
+        <div class="field"><label>Время</label><input class="input" type="time" value="{{ reminderTimeValue }}" onChange="{{ setReminderTime }}"/></div>
+        <div style="display:flex;gap:5px;justify-content:space-between">
+          <sc-for list="{{ reminderDayChips }}" as="d" hint-placeholder-count="7">
+            <span onClick="{{ d.onToggle }}" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;background:{{ d.bg }};color:{{ d.fg }}">{{ d.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+
+    <div class="card elev-sm" style="padding:4px 0;margin-top:6px">
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:15px">Первый день недели</span>
+        <div class="seg"><label class="seg-opt"><input type="radio" checked="{{ firstDayMonSet }}" onChange="{{ setFirstDayMon }}"/>Пн</label><label class="seg-opt"><input type="radio" checked="{{ firstDaySunSet }}" onChange="{{ setFirstDaySun }}"/>Вс</label></div>
+      </div>
+    </div>
+
+    <div class="card elev-sm" style="padding:4px 0">
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:15px">PIN-код</span>
+        <input type="checkbox" checked="{{ pinEnabledBool }}" onChange="{{ togglePin }}" style="width:18px;height:18px;accent-color:var(--color-accent)"/>
+      </div>
+      <sc-if value="{{ hasPinSet }}"><div style="padding:0 16px 12px;display:flex;gap:8px"><button type="button" class="btn btn-secondary" style="flex:1" onClick="{{ changePinHandler }}">Изменить PIN</button><button type="button" class="btn btn-secondary" style="flex:1" onClick="{{ lockNowHandler }}">Заблокировать</button></div></sc-if>
+    </div>
+
+    <div class="card elev-sm" style="padding:4px 0">
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onClick="{{ profilesStubTap }}"><span style="font-size:15px">Профили</span><span class="tag tag-neutral">Скоро</span></div>
+    </div>
+
+    <div class="card elev-sm" style="padding:4px 0">
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onClick="{{ openPrivacy }}"><span style="font-size:15px">Политика конфиденциальности</span><span style="opacity:0.5">›</span></div>
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-top:1px solid var(--color-divider)" onClick="{{ goToAdvancedSettings }}"><span style="font-size:15px">Расширенные настройки</span><span style="opacity:0.5">›</span></div>
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-top:1px solid var(--color-divider)" onClick="{{ openResetConfirm }}"><span style="font-size:15px;color:#c8f7b0">Сбросить все данные</span></div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSettingsAdvanced }}">
+  <div style="padding:18px 20px 90px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+    <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-ghost btn-icon" onClick="{{ backFromAdvanced }}">‹</button><h2 style="margin:0;font-size:20px">Расширенные</h2></div>
+    <div class="card-kicker" style="margin-top:2px">График</div>
+    <div class="card elev-sm" style="padding:4px 0">
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px">Линия тренда</span><input type="checkbox" checked="{{ showTrendLineBool }}" onChange="{{ toggleTrendLine }}" style="width:18px;height:18px;accent-color:var(--color-accent)"/></div>
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--color-divider)"><span style="font-size:15px">Диапазон колебаний</span><input type="checkbox" checked="{{ showBandBool }}" onChange="{{ toggleBand }}" style="width:18px;height:18px;accent-color:var(--color-accent)"/></div>
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--color-divider)"><span style="font-size:15px">Определение плато</span><input type="checkbox" checked="{{ showPlateauBool }}" onChange="{{ togglePlateauSetting }}" style="width:18px;height:18px;accent-color:var(--color-accent)"/></div>
+    </div>
+    <div class="card-kicker">Интеграции</div>
+    <div class="card elev-sm" style="padding:4px 0">
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onClick="{{ scaleStubTap }}"><span style="font-size:15px">Умные весы (Withings, Fitbit)</span><span class="tag tag-neutral">Скоро</span></div>
+      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-top:1px solid var(--color-divider)" onClick="{{ aiStubTap }}"><span style="font-size:15px">ИИ-рекомендации</span><span class="tag tag-neutral">Скоро</span></div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="position:sticky;bottom:0;left:0;right:0;background:var(--color-bg);border-top:1px solid var(--color-divider);padding:10px 0 8px;display:flex;justify-content:space-around;align-items:flex-end;z-index:2;flex:none">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:{{ navDashboardColor }}" onClick="{{ goToDashboard }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span style="font-size:13px">Обзор</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:{{ navGraphColor }}" onClick="{{ goToGraph }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span style="font-size:13px">График</span>
+    </div>
+    <div style="width:52px;flex:none"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:{{ navToolsColor }}" onClick="{{ goToTools }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>
+      <span style="font-size:13px">Инструм.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:{{ navSettingsColor }}" onClick="{{ goToSettings }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>
+      <span style="font-size:13px">Настройки</span>
+    </div>
+    <button type="button" onClick="{{ openQuickEntry }}" style="position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--color-accent);color:var(--color-bg);border:4px solid var(--color-bg);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-md)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+    </button>
+  </div>
+</div>
+
+<sc-if value="{{ hasToast }}"><div style="position:absolute;bottom:100px;left:50%;transform:translateX(-50%);background:var(--color-neutral-900);color:var(--color-bg);padding:8px 16px;border-radius:999px;font-size:13px;z-index:15;white-space:nowrap">{{ toastMsg }}</div></sc-if>
+
+<sc-if value="{{ overlayQuick }}">
+<div class="dialog-backdrop" style="position:absolute;display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:20">
+  <div class="card elev-lg" style="width:100%;border-radius:28px 28px 0 0;padding:20px;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:20px">Записать вес</h3><span style="cursor:pointer;opacity:0.5;font-size:20px" onClick="{{ closeOverlayHandler }}">✕</span></div>
+    <div class="field"><label>Вес ({{ quickUnitLabel }})</label><input class="input" type="number" inputmode="decimal" value="{{ quickWeightValue }}" onChange="{{ setQuickWeight }}"/></div>
+    <sc-if value="{{ quickExtraClosed }}"><span style="font-size:13px;color:#c8f7b0;cursor:pointer" onClick="{{ toggleQuickExtra }}">+ калории и шаги</span></sc-if>
+    <sc-if value="{{ quickExtraOpen }}">
+      <div style="display:flex;gap:10px">
+        <div class="field" style="flex:1"><label>Калории</label><input class="input" type="number" value="{{ quickCaloriesValue }}" onChange="{{ setQuickCalories }}"/></div>
+        <div class="field" style="flex:1"><label>Шаги</label><input class="input" type="number" value="{{ quickStepsValue }}" onChange="{{ setQuickSteps }}"/></div>
+      </div>
+    </sc-if>
+    <button type="button" class="btn btn-primary btn-block" onClick="{{ saveQuickEntryHandler }}">Сохранить</button>
+    <button type="button" class="btn btn-ghost" style="justify-content:center" onClick="{{ openMeasureEntry }}">Добавить замеры и фото вместо этого</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ overlayMeasure }}">
+<div class="dialog-backdrop" style="position:absolute;display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:20">
+  <div class="card elev-lg" style="width:100%;border-radius:28px 28px 0 0;padding:20px;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:20px">Замеры тела</h3><span style="cursor:pointer;opacity:0.5;font-size:20px" onClick="{{ closeOverlayHandler }}">✕</span></div>
+    <div class="field"><label>Талия (см)</label><input class="input" type="number" value="{{ measureWaistValue }}" onChange="{{ setMeasureWaist }}"/></div>
+    <div class="field"><label>Грудь (см)</label><input class="input" type="number" value="{{ measureChestValue }}" onChange="{{ setMeasureChest }}"/></div>
+    <div class="field"><label>Бёдра (см)</label><input class="input" type="number" value="{{ measureHipValue }}" onChange="{{ setMeasureHip }}"/></div>
+    <button type="button" class="btn btn-primary btn-block" onClick="{{ saveMeasureEntryHandler }}">Сохранить</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ overlayEdit }}">
+<div class="dialog-backdrop" style="position:absolute;display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:20">
+  <div class="card elev-lg" style="width:100%;border-radius:28px 28px 0 0;padding:20px;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:20px">{{ editDateLabel }}</h3><span style="cursor:pointer;opacity:0.5;font-size:20px" onClick="{{ closeOverlayHandler }}">✕</span></div>
+    <div class="field"><label>Вес</label><input class="input" type="number" value="{{ editWeightValue }}" onChange="{{ setEditWeight }}"/></div>
+    <div style="display:flex;gap:10px">
+      <button type="button" class="btn btn-secondary" style="flex:1" onClick="{{ deleteEditEntryHandler }}">Удалить</button>
+      <button type="button" class="btn btn-primary" style="flex:1" onClick="{{ saveEditEntryHandler }}">Сохранить</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ overlayPinSetup }}">
+<div class="dialog-backdrop" style="position:absolute;z-index:20">
+  <div class="dialog">
+    <div class="dialog-title">{{ pinSetupTitle }}</div>
+    <sc-if value="{{ pinSetupStage1 }}"><input class="input" type="password" inputmode="numeric" maxlength="4" style="text-align:center;font-size:24px;letter-spacing:10px" value="{{ pinSetupFirstValue }}" onChange="{{ setPinSetupFirst }}"/></sc-if>
+    <sc-if value="{{ pinSetupStage2 }}"><input class="input" type="password" inputmode="numeric" maxlength="4" style="text-align:center;font-size:24px;letter-spacing:10px" value="{{ pinSetupConfirmValue }}" onChange="{{ setPinSetupConfirm }}"/></sc-if>
+    <sc-if value="{{ pinSetupError }}"><p style="color:#c8f7b0;font-size:13px;margin:0">PIN-коды не совпадают, попробуйте ещё раз</p></sc-if>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" onClick="{{ closeOverlayHandler }}">Отмена</button>
+      <button type="button" class="btn btn-primary" onClick="{{ pinSetupNext }}">Далее</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showPrivacy }}">
+<div class="dialog-backdrop" style="position:absolute;z-index:20">
+  <div class="dialog">
+    <div class="dialog-title">Политика конфиденциальности</div>
+    <div class="dialog-body">Все данные — вес, цели, замеры и фото — хранятся локально на этом устройстве и никуда не передаются. Сброс данных удаляет их без возможности восстановления.</div>
+    <div class="dialog-actions"><button type="button" class="btn btn-primary" onClick="{{ closeOverlayHandler }}">Понятно</button></div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showResetConfirm }}">
+<div class="dialog-backdrop" style="position:absolute;z-index:20">
+  <div class="dialog">
+    <div class="dialog-title">Сбросить все данные?</div>
+    <div class="dialog-body">Это удалит профиль, все записи веса, замеры и настройки без возможности восстановления.</div>
+    <div class="dialog-actions"><button type="button" class="btn btn-secondary" onClick="{{ closeOverlayHandler }}">Отмена</button><button type="button" class="btn btn-primary" onClick="{{ confirmReset }}">Сбросить</button></div>
+  </div>
+</div>
+</sc-if>
+
+</sc-if>
+
+</div>
+</x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = this.loadInitial();
+
+  MONTHS = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+  BG_OPTIONS = [
+    { id:'green', label:'Зелёный', css:"url('assets/bg-green.png')" },
+    { id:'red', label:'Красный', css:"url('assets/bg-red.png')" },
+    { id:'blue', label:'Синий', css:"url('assets/bg-blue.png')" },
+    { id:'techno', label:'Техно', css:"radial-gradient(circle at 15% 10%,rgba(0,255,225,0.35) 0%,transparent 40%),radial-gradient(circle at 90% 20%,rgba(160,80,255,0.35) 0%,transparent 45%),radial-gradient(circle at 100% 90%,rgba(0,180,255,0.3) 0%,transparent 50%),linear-gradient(160deg,#0a0e27 0%,#150a35 45%,#020712 100%)" },
+    { id:'anime', label:'Аниме', css:"radial-gradient(circle at 20% 15%,rgba(255,180,230,0.55) 0%,transparent 42%),radial-gradient(circle at 85% 10%,rgba(140,190,255,0.5) 0%,transparent 45%),radial-gradient(circle at 80% 85%,rgba(255,220,140,0.4) 0%,transparent 50%),linear-gradient(160deg,#ff8fd6 0%,#8f7cf7 45%,#4fc3ff 100%)" },
+  ];
+  WD_MON = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  WD_SUN = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  STORE_KEY = 'plavno_weight_v1';
+
+  defaultSettings(){
+    return { unitWeight:'kg', unitHeight:'cm', firstDayOfWeek:'mon', remindersOn:false, reminderTime:'09:00',
+      reminderDays:[1,1,1,1,1,1,1], pinEnabled:false, pin:'', showTrendLine:true, showFluctBand:true, showPlateau:true };
+  }
+
+  freshUI(){
+    return {
+      phase:'onboarding', screen:'dashboard', graphTab:'chart', graphRange:'month', calMonthOffset:0, selectedDay:null,
+      toolView:null, macroPreset:'balanced', settingsOpen:null, overlay:null, toast:null,
+      ob:{ step:0, unitWeight:'kg', unitHeight:'cm', gender:'f', birthDate:'', heightCm:'', heightFt:'', heightIn:'',
+        weightInput:'', goalType:'lose', goalWeightInput:'', pace:0.5, paceMode:'preset', paceCustomInput:'', paceInfoOpen:false, activity:'light', name:'' },
+      pinInput:'', pinError:false,
+      quick:{ weight:'', calories:'', steps:'', extra:false },
+      measureDraft:{ waist:'', chest:'', hip:'' },
+      editDraft:{ id:null, weight:'', date:'' },
+      pinSetupDraft:{ first:'', confirm:'', stage:1, error:false },
+    };
+  }
+
+  getBgCss(st){
+    const dim = 1 - (st.bgOpacity==null ? 1 : st.bgOpacity);
+    const base = st.bgMode==='custom' && st.customBgUrl ? `url('${st.customBgUrl}')` : this.BG_OPTIONS[st.bgIndex||0].css;
+    return dim>0 ? `linear-gradient(rgba(0,0,0,${dim}),rgba(0,0,0,${dim})),${base}` : base;
+  }
+
+  paceInfo(weightKg, paceKg){
+    if(!weightKg || weightKg<=0) return { pct:null, warn:false };
+    const pct = (paceKg/weightKg)*100;
+    return { pct, warn: pct>1.5 };
+  }
+  goalBmiWarning(goalKg, heightCm){
+    if(!(goalKg>0) || !(heightCm>0)) return null;
+    const m=heightCm/100, bmi=goalKg/(m*m);
+    if(bmi>=18.5) return null;
+    const minKg=Math.round(18.5*m*m*10)/10;
+    return 'ИМТ при таком весе — '+bmi.toFixed(1)+', ниже нормы (18.5). Нижняя граница здорового веса для вашего роста — '+minKg+' кг. Цель можно сохранить, но лучше обсудить её с врачом.';
+  }
+  goalForecast(trendSeries, goalKg){
+    const DAY=86400000;
+    if(trendSeries.length<5) return { label:'нужно больше записей', explain:'Для прогноза нужно хотя бы 5 взвешиваний за последние 4 недели.' };
+    const lastT=new Date(trendSeries[trendSeries.length-1].date+'T00:00:00').getTime();
+    const pts=trendSeries.map(e=>({x:(new Date(e.date+'T00:00:00').getTime()-lastT)/DAY, y:e.trend})).filter(p=>p.x>=-28);
+    const n=pts.length, span=n? -pts[0].x : 0;
+    if(n<5 || span<7) return { label:'нужно больше записей', explain:'Для прогноза нужно хотя бы 5 взвешиваний, растянутых минимум на неделю.' };
+    const mx=pts.reduce((s,p)=>s+p.x,0)/n, my=pts.reduce((s,p)=>s+p.y,0)/n;
+    let sxx=0,sxy=0; pts.forEach(p=>{sxx+=(p.x-mx)**2; sxy+=(p.x-mx)*(p.y-my);});
+    const slope=sxy/sxx, icpt=my-slope*mx;
+    let sse=0; pts.forEach(p=>{sse+=(p.y-(icpt+slope*p.x))**2;});
+    const se=Math.sqrt(sse/Math.max(1,n-2)/sxx);
+    const now=icpt, remaining=goalKg-now, perWeek=slope*7;
+    const base='Взято '+n+' точек тренда за '+Math.round(span)+' дн. По ним проведена прямая: темп '+(perWeek>0?'+':'')+perWeek.toFixed(2)+' кг/нед (±'+(se*7).toFixed(2)+'). ';
+    if(Math.abs(remaining)<0.2) return { label:'цель достигнута', explain:base+'Тренд уже у целевого веса.' };
+    if(Math.abs(slope)<0.005 || Math.sign(slope)!==Math.sign(remaining)) return { label:'цель пока не приближается', explain:base+'При таком тренде дату назвать нельзя: вес стоит на месте или движется от цели.' };
+    const d=remaining/slope;
+    const fast=Math.abs(slope)+se, slow=Math.max(0.002, Math.abs(slope)-se);
+    const dEarly=Math.abs(remaining)/fast, dLate=Math.abs(remaining)/slow;
+    const fmt=days=>{ const t=new Date(); t.setDate(t.getDate()+Math.round(days)); return t.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}); };
+    const tooFar=dLate>730;
+    const label = tooFar ? '≈ '+fmt(d) : fmt(dEarly)+' – '+fmt(dLate);
+    return { label, explain: base+'Осталось '+Math.abs(remaining).toFixed(1)+' кг. При текущем темпе цель через ~'+Math.round(d)+' дн.; диапазон учитывает разброс точек вокруг прямой.'+(tooFar?' Разброс пока слишком велик для диапазона.':'') };
+  }
+  loadInitial(){
+    const ui = this.freshUI();
+    const base = Object.assign({ profile:null, entries:[], measurements:[], settings:this.defaultSettings() }, ui);
+    try {
+      const raw = localStorage.getItem(this.STORE_KEY);
+      if (raw) {
+        const data = JSON.parse(raw);
+        base.profile = data.profile || null;
+        base.entries = data.entries || [];
+        base.measurements = data.measurements || [];
+        base.settings = Object.assign(this.defaultSettings(), data.settings || {});
+        base.phase = base.profile ? (base.settings.pinEnabled ? 'pinlock' : 'app') : 'onboarding';
+      }
+    } catch (e) {}
+    return base;
+  }
+
+  save(){
+    const { profile, entries, measurements, settings } = this.state;
+    localStorage.setItem(this.STORE_KEY, JSON.stringify({ profile, entries, measurements, settings }));
+  }
+
+  showToast(msg){
+    this.setState({ toast: msg });
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: null }), 2200);
+  }
+
+  isoLocal(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  todayISO(){ return this.isoLocal(new Date()); }
+  fmtDate(iso, withYear){
+    const d = new Date(iso+'T00:00:00');
+    return d.getDate()+' '+this.MONTHS[d.getMonth()]+(withYear?' '+d.getFullYear()+' г.':'');
+  }
+  age(birthDate){
+    if(!birthDate) return 30;
+    const b=new Date(birthDate+'T00:00:00'), t=new Date();
+    let a=t.getFullYear()-b.getFullYear();
+    if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate())) a--;
+    return a;
+  }
+  dayWord(n){ const m=n%100; if(m>=11&&m<=14) return 'дней'; const l=n%10; if(l===1) return 'день'; if(l>=2&&l<=4) return 'дня'; return 'дней'; }
+  recordWord(n){ const m=n%100; if(m>=11&&m<=14) return 'записей'; const l=n%10; if(l===1) return 'запись'; if(l>=2&&l<=4) return 'записи'; return 'записей'; }
+  kgToLb(kg){ return kg*2.20462; }
+  lbToKg(lb){ return lb/2.20462; }
+  cmToIn(cm){ return cm/2.54; }
+
+  fmtW(kg){
+    if(kg==null||isNaN(kg)) return '—';
+    const u=this.state.settings.unitWeight;
+    return u==='kg' ? kg.toFixed(1)+' кг' : this.kgToLb(kg).toFixed(1)+' lb';
+  }
+  fmtWSigned(kg){
+    if(kg==null||isNaN(kg)) return '—';
+    const u=this.state.settings.unitWeight;
+    const v = u==='kg'? kg : this.kgToLb(kg);
+    return (v>0?'+':'')+v.toFixed(1)+(u==='kg'?' кг':' lb');
+  }
+  fmtWNum(kg){ const u=this.state.settings.unitWeight; return (u==='kg'? kg : this.kgToLb(kg)).toFixed(1); }
+  fmtH(cm){
+    if(!cm) return '—';
+    const u=this.state.settings.unitHeight;
+    if(u==='cm') return Math.round(cm)+' см';
+    const totalIn=this.cmToIn(cm); const ft=Math.floor(totalIn/12); const inch=Math.round(totalIn%12);
+    return ft+"'"+inch+'"';
+  }
+
+  sortedEntries(){ return this.state.entries.slice().sort((a,b)=> a.date<b.date?-1:(a.date>b.date?1:0)); }
+
+  computeTrend(sorted){
+    const alpha=0.25; let ema=null;
+    return sorted.map(e=>{ ema = ema==null? e.weight : alpha*e.weight+(1-alpha)*ema; return Object.assign({}, e, { trend: Math.round(ema*100)/100 }); });
+  }
+  computeBand(trendSeries){
+    const last=trendSeries.slice(-14);
+    if(last.length<3) return 0.4;
+    const res=last.map(p=>p.weight-p.trend);
+    const mean=res.reduce((a,b)=>a+b,0)/res.length;
+    const va=res.reduce((a,b)=>a+(b-mean)*(b-mean),0)/res.length;
+    return Math.max(0.25, Math.sqrt(va)*1.4);
+  }
+  detectPlateau(trendSeries){
+    if(trendSeries.length<8) return { active:false };
+    const recent=trendSeries.slice(-12);
+    const span=recent[recent.length-1].trend-recent[0].trend;
+    const pct=Math.abs(span)/recent[0].trend*100;
+    if(pct<0.6){
+      const d1=new Date(recent[0].date+'T00:00:00'), d2=new Date(recent[recent.length-1].date+'T00:00:00');
+      const days=Math.max(1,Math.round((d2-d1)/86400000));
+      return { active:true, days, range:(Math.abs(span)/2).toFixed(1) };
+    }
+    return { active:false };
+  }
+  computeStreak(sorted){
+    if(!sorted.length) return 0;
+    const dates=new Set(sorted.map(e=>e.date));
+    let cur=new Date();
+    if(!dates.has(this.isoLocal(cur))) cur.setDate(cur.getDate()-1);
+    let n=0;
+    while(dates.has(this.isoLocal(cur))){ n++; cur.setDate(cur.getDate()-1); }
+    return n;
+  }
+  computeWeeklyAverages(sorted){
+    const byWeek={};
+    sorted.forEach(e=>{
+      const d=new Date(e.date+'T00:00:00'); const dow=(d.getDay()+6)%7; const mon=new Date(d); mon.setDate(d.getDate()-dow);
+      const key=this.isoLocal(mon);
+      (byWeek[key]=byWeek[key]||[]).push(e.weight);
+    });
+    const keys=Object.keys(byWeek).sort();
+    const weeks=keys.map(k=>({ key:k, avg: byWeek[k].reduce((a,b)=>a+b,0)/byWeek[k].length }));
+    return weeks.slice(-6);
+  }
+  computeMonthCompare(sorted){
+    const buckets={};
+    sorted.forEach(e=>{ const d=new Date(e.date+'T00:00:00'); const k=d.getFullYear()+'-'+d.getMonth(); (buckets[k]=buckets[k]||[]).push(e.weight); });
+    const now=new Date(); const thisKey=now.getFullYear()+'-'+now.getMonth();
+    const ld=new Date(now.getFullYear(),now.getMonth()-1,1); const lastKey=ld.getFullYear()+'-'+ld.getMonth();
+    const avg=arr=> arr&&arr.length? arr.reduce((a,b)=>a+b,0)/arr.length : null;
+    const thisAvg=avg(buckets[thisKey]), lastAvg=avg(buckets[lastKey]);
+    return { thisAvg, lastAvg, delta: (thisAvg!=null&&lastAvg!=null)? thisAvg-lastAvg : null };
+  }
+  bmiCategories(){
+    return [
+      { max:16, label:'Чрезвычайно пониженная масса тела', color:'var(--color-neutral-500)', range:'< 16.0' },
+      { max:16.9, label:'Существенно пониженная масса тела', color:'var(--color-neutral-600)', range:'16.0 – 16.9' },
+      { max:18.4, label:'Пониженная масса тела', color:'var(--color-neutral-700)', range:'17.0 – 18.4' },
+      { max:24.9, label:'Норма', color:'var(--color-accent-2-600)', range:'18.5 – 24.9' },
+      { max:29.9, label:'Избыточная масса тела', color:'var(--color-accent-500)', range:'25.0 – 29.9' },
+      { max:34.9, label:'Ожирение (степень 1)', color:'var(--color-accent-600)', range:'30.0 – 34.9' },
+      { max:39.9, label:'Ожирение (степень 2)', color:'var(--color-accent-700)', range:'35.0 – 39.9' },
+      { max:Infinity, label:'Морбидное ожирение', color:'var(--color-accent-900)', range:'≥ 40.0' },
+    ];
+  }
+  bmiOf(weight,heightCm){ const h=heightCm/100; return weight/(h*h); }
+  categoryFor(bmi){ const cats=this.bmiCategories(); return cats.find(c=>bmi<=c.max) || cats[cats.length-1]; }
+
+  computeCalories(profile, weight){
+    const a=this.age(profile.birthDate);
+    const bmr = profile.gender==='m' ? 10*weight+6.25*profile.height-5*a+5 : 10*weight+6.25*profile.height-5*a-161;
+    const mult = {sedentary:1.2, light:1.375, moderate:1.55, active:1.725}[profile.activity]||1.375;
+    const tdee=bmr*mult;
+    const adj=(profile.pace||0)*1100;
+    let target=tdee;
+    if(profile.goalType==='lose') target=tdee-adj; else if(profile.goalType==='gain') target=tdee+adj;
+    return { bmr:Math.round(bmr), tdee:Math.round(tdee), target:Math.round(target/10)*10 };
+  }
+  computeIdeal(profile){
+    const inch=profile.height/2.54; const over=Math.max(0,inch-60); const isM=profile.gender==='m';
+    const devine=(isM?50:45.5)+2.3*over, robinson=(isM?52:49)+1.9*over, miller=(isM?56.2:53.1)+1.41*over;
+    const avg=(devine+robinson+miller)/3;
+    const hM=profile.height/100;
+    return { avg, low:18.5*hM*hM, high:24.9*hM*hM };
+  }
+
+  generateSeed(profile){
+    const days=35, plateauDays=12;
+    const dir = profile.goalType==='lose'? 1 : (profile.goalType==='gain'? -1 : 0);
+    const delta = dir!==0 ? 2.2 : 0.3;
+    const plateauValue = profile.currentWeightAtOnboarding;
+    const entries=[]; const today=new Date();
+    for(let i=days-1;i>=0;i--){
+      const d=new Date(today); d.setDate(d.getDate()-i);
+      const iso=this.isoLocal(d);
+      let base;
+      if(i<=plateauDays-1){ base=plateauValue+(Math.random()-0.5)*0.3; }
+      else { const f=(i-(plateauDays-1))/(days-1-(plateauDays-1)); base=plateauValue+dir*delta*f+(Math.random()-0.5)*0.5; }
+      if(i>=7 && i!==days-1 && Math.random()<0.22) continue;
+      const w=Math.round(base*10)/10;
+      const e={ id:'e'+iso+Math.random().toString(36).slice(2,7), date:iso, weight:w };
+      if(Math.random()<0.5) e.calories=Math.round(1500+Math.random()*450);
+      if(Math.random()<0.5) e.steps=Math.round(3000+Math.random()*7000);
+      entries.push(e);
+    }
+    entries.sort((a,b)=> a.date<b.date?-1:1);
+    if(entries.length===0){ entries.push({ id:'e0', date: this.todayISO(), weight: plateauValue }); }
+    return entries;
+  }
+
+  buildChart(filtered, band, profile){
+    const W=320,H=160;
+    const vals=[]; filtered.forEach(p=>{vals.push(p.weight,p.trend);});
+    let min=Math.min.apply(null,vals), max=Math.max.apply(null,vals);
+    if(profile.goalWeight!=null){ min=Math.min(min,profile.goalWeight); max=Math.max(max,profile.goalWeight); }
+    let pad=(max-min)*0.2; if(!pad) pad=1;
+    min-=pad; max+=pad;
+    const n=filtered.length;
+    const x=i=> n===1? W/2 : (i/(n-1))*W;
+    const y=w=> H-((w-min)/(max-min))*H;
+    const rawPts=filtered.map((p,i)=>x(i).toFixed(1)+','+y(p.weight).toFixed(1));
+    const trendPts=filtered.map((p,i)=>x(i).toFixed(1)+','+y(p.trend).toFixed(1));
+    const bandTop=filtered.map((p,i)=>x(i).toFixed(1)+','+y(p.trend+band).toFixed(1));
+    const bandBot=filtered.slice().reverse().map((p,i)=>x(n-1-i).toFixed(1)+','+y(p.trend-band).toFixed(1));
+    return {
+      rawPathD:'M'+rawPts.join(' L'),
+      trendPathD:'M'+trendPts.join(' L'),
+      bandPathD:'M'+bandTop.join(' L')+' L'+bandBot.join(' L')+' Z',
+      goalY: profile.goalWeight!=null? y(profile.goalWeight) : null,
+    };
+  }
+
+  buildCalendar(monthOffset, sorted, firstDayOfWeek, goalType, goalWeight, selectedDay){
+    const now=new Date(); const y=now.getFullYear(); const m=now.getMonth()+monthOffset;
+    const first=new Date(y,m,1);
+    const jsDow=first.getDay();
+    const startPad = firstDayOfWeek==='mon' ? (jsDow+6)%7 : jsDow;
+    const daysInMonth=new Date(y,m+1,0).getDate();
+    const byDate={}; sorted.forEach(e=>byDate[e.date]=e);
+    const cells=[];
+    for(let i=0;i<startPad;i++) cells.push({key:'pad'+i, inMonth:false, dayNum:'', bg:'transparent', onSelect:null, isSelected:false});
+    for(let d=1; d<=daysInMonth; d++){
+      const dt=new Date(y,m,d); const iso=this.isoLocal(dt);
+      const entry=byDate[iso];
+      let bg='var(--color-neutral-200)';
+      if(entry){
+        const idx=sorted.findIndex(e=>e.date===iso);
+        const prev=idx>0? sorted[idx-1]:null;
+        const delta=prev? entry.weight-prev.weight : 0;
+        let aligned;
+        if(goalType==='maintain') aligned=Math.abs(entry.weight-goalWeight)<=2;
+        else if(goalType==='lose') aligned=delta<0;
+        else aligned=delta>0;
+        const big=Math.abs(delta)>0.3;
+        if(Math.abs(delta)<0.05) bg='var(--color-neutral-300)';
+        else bg= aligned? (big?'var(--color-accent-2-300)':'var(--color-accent-2-200)') : (big?'var(--color-accent-300)':'var(--color-accent-200)');
+      }
+      cells.push({ key:iso, inMonth:true, dayNum:String(d), bg, isSelected: selectedDay===iso, hasEntry:!!entry,
+        onSelect: entry? (()=>this.setState({selectedDay:iso})) : null });
+    }
+    return cells;
+  }
+
+  // ---------- onboarding ----------
+  obSet(field,val){ this.setState(s=>({ ob: Object.assign({}, s.ob, { [field]: val }) })); }
+  obCanNext(){
+    const ob=this.state.ob;
+    if(ob.step===2) return !!ob.birthDate;
+    if(ob.step===3) return ob.goalType==='maintain' || parseFloat(ob.goalWeightInput)>0;
+    return true;
+  }
+  obNext(){ if(this.obCanNext()) this.setState(s=>({ ob: Object.assign({}, s.ob, { step: Math.min(4, s.ob.step+1) }) })); }
+  obBack(){ this.setState(s=>({ ob: Object.assign({}, s.ob, { step: Math.max(0, s.ob.step-1) }) })); }
+  finishOnboarding(){
+    const ob=this.state.ob;
+    const heightCm = ob.unitHeight==='cm' ? parseFloat(ob.heightCm||0) : ((parseFloat(ob.heightFt||0)*12)+parseFloat(ob.heightIn||0))*2.54;
+    const weightKg = ob.unitWeight==='kg' ? parseFloat(ob.weightInput||0) : this.lbToKg(parseFloat(ob.weightInput||0));
+    const goalWeightKg = ob.goalType==='maintain' ? weightKg : (ob.unitWeight==='kg' ? parseFloat(ob.goalWeightInput||0) : this.lbToKg(parseFloat(ob.goalWeightInput||0)));
+    const profileBase = { name: ob.name||'', gender: ob.gender, birthDate: ob.birthDate, height: heightCm,
+      goalType: ob.goalType, goalWeight: goalWeightKg, pace: ob.pace, activity: ob.activity, currentWeightAtOnboarding: weightKg };
+    const entries = this.generateSeed(profileBase);
+    const profile = Object.assign({}, profileBase, { startWeight: entries[0].weight, startDate: entries[0].date });
+    const settings = Object.assign(this.defaultSettings(), { unitWeight: ob.unitWeight, unitHeight: ob.unitHeight });
+    this.setState({ profile, entries, measurements:[], settings, phase:'app', screen:'dashboard' }, ()=>this.save());
+  }
+
+  // ---------- pin ----------
+  submitPin(){
+    if(this.state.pinInput === this.state.settings.pin){ this.setState({ phase:'app', pinInput:'', pinError:false }); }
+    else { this.setState({ pinError:true, pinInput:'' }); }
+  }
+  lockNow(){ this.setState({ phase:'pinlock', pinInput:'', pinError:false }); }
+
+  // ---------- entries ----------
+  openQuickEntry(){ this.setState({ overlay:'quickEntry', quick:{ weight:'', calories:'', steps:'', extra:false } }); }
+  saveQuickEntry(){
+    const w = this.state.settings.unitWeight==='kg' ? parseFloat(this.state.quick.weight) : this.lbToKg(parseFloat(this.state.quick.weight));
+    if(!w || w<=0){ this.showToast('Введите корректный вес'); return; }
+    const iso=this.todayISO();
+    const entries = this.state.entries.filter(e=>e.date!==iso);
+    const entry={ id:'e'+iso+Math.random().toString(36).slice(2,7), date:iso, weight: Math.round(w*10)/10 };
+    if(this.state.quick.calories) entry.calories=Math.round(parseFloat(this.state.quick.calories));
+    if(this.state.quick.steps) entry.steps=Math.round(parseFloat(this.state.quick.steps));
+    entries.push(entry);
+    this.setState({ entries, overlay:null }, ()=>{ this.save(); this.showToast('Вес сохранён'); });
+  }
+  openMeasureEntry(){ this.setState({ overlay:'measureEntry', measureDraft:{ waist:'', chest:'', hip:'' } }); }
+  saveMeasureEntry(){
+    const md=this.state.measureDraft;
+    if(!md.waist && !md.chest && !md.hip){ this.showToast('Заполните хотя бы одно поле'); return; }
+    const iso=this.todayISO();
+    const measurements=this.state.measurements.filter(m=>m.date!==iso);
+    const m={ id:'m'+iso+Math.random().toString(36).slice(2,7), date:iso };
+    if(md.waist) m.waist=parseFloat(md.waist);
+    if(md.chest) m.chest=parseFloat(md.chest);
+    if(md.hip) m.hip=parseFloat(md.hip);
+    measurements.push(m);
+    this.setState({ measurements, overlay:null }, ()=>{ this.save(); this.showToast('Замеры сохранены'); });
+  }
+  openEditEntry(id){
+    const e=this.state.entries.find(x=>x.id===id); if(!e) return;
+    this.setState({ overlay:'editEntry', editDraft:{ id, weight: this.fmtWNum(e.weight), date:e.date } });
+  }
+  saveEditEntry(){
+    const d=this.state.editDraft;
+    const w = this.state.settings.unitWeight==='kg' ? parseFloat(d.weight) : this.lbToKg(parseFloat(d.weight));
+    if(!w||w<=0){ this.showToast('Некорректный вес'); return; }
+    const entries=this.state.entries.map(e=> e.id===d.id? Object.assign({},e,{weight:Math.round(w*10)/10}) : e);
+    this.setState({ entries, overlay:null }, ()=>this.save());
+  }
+  deleteEditEntry(){
+    const id=this.state.editDraft.id;
+    this.setState({ entries: this.state.entries.filter(e=>e.id!==id), overlay:null }, ()=>this.save());
+  }
+
+  exportCSV(){
+    const rows=[['Дата','Вес (кг)','Калории','Шаги']];
+    this.sortedEntries().forEach(e=>rows.push([e.date, e.weight, e.calories||'', e.steps||'']));
+    const csv=rows.map(r=>r.join(';')).join('\n');
+    const blob=new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8;' });
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download='plavno-ves.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    this.showToast('CSV скачан');
+  }
+
+  resetAll(){
+    localStorage.removeItem(this.STORE_KEY);
+    this.setState(Object.assign({ profile:null, entries:[], measurements:[], settings:this.defaultSettings() }, this.freshUI()));
+  }
+
+  updateProfile(patch){ this.setState(s=>({ profile: Object.assign({}, s.profile, patch) }), ()=>this.save()); }
+  updateSettings(patch){ this.setState(s=>({ settings: Object.assign({}, s.settings, patch) }), ()=>this.save()); }
+
+  renderVals(){
+    const st = this.state;
+    const base = {
+      appName: 'Трекер веса от Anatasia',
+      bgCss: this.getBgCss(st),
+      bgMenuOpen: !!st.bgMenuOpen,
+      toggleBgMenu: ()=> this.setState(s=>({bgMenuOpen: !s.bgMenuOpen})),
+      bgSwatches: this.BG_OPTIONS.map((opt,i)=>({
+        key: opt.id, label: opt.label, css: opt.css,
+        borderColor: (st.bgMode||'preset')==='preset' && (st.bgIndex||0)===i ? '#ffffff' : 'rgba(255,255,255,0.35)',
+        onSelect: ()=> this.setState({bgMode:'preset', bgIndex:i, bgMenuOpen:false}),
+      })),
+      customSwatchCss: st.customBgUrl ? `url('${st.customBgUrl}')` : 'rgba(255,255,255,0.14)',
+      customSwatchGlyph: st.customBgUrl ? '' : '+',
+      customBorderColor: st.bgMode==='custom' ? '#ffffff' : 'rgba(255,255,255,0.35)',
+      openCustomBgPicker: ()=> { const el=document.getElementById('customBgFileInput'); if(el) el.click(); },
+      onCustomBgFile: (e)=>{
+        const file = e.target.files && e.target.files[0]; if(!file) return;
+        const reader = new FileReader();
+        reader.onload = ()=> this.setState({bgMode:'custom', customBgUrl: reader.result, bgMenuOpen:false});
+        reader.readAsDataURL(file);
+      },
+      bgOpacityVal: st.bgOpacity==null ? 1 : st.bgOpacity,
+      onBgOpacityChange: (e)=> this.setState({bgOpacity: parseFloat(e.target.value)}),
+      isOnboarding: st.phase==='onboarding', isPinlock: st.phase==='pinlock', isApp: st.phase==='app',
+      toastMsg: st.toast||'', hasToast: !!st.toast,
+    };
+
+    if(base.isOnboarding){
+      const ob=st.ob;
+      Object.assign(base, {
+        obStepIs0: ob.step===0, obStepIs1: ob.step===1, obStepIs2: ob.step===2, obStepIs3: ob.step===3, obStepIs4: ob.step===4,
+        obProgressPct: Math.round((ob.step/4)*100)+'%',
+        obBackVisibility: ob.step>0 ? 'visible':'hidden',
+        obShowNavBar: ob.step>0,
+        obNextVisible: ob.step>0 && ob.step<4,
+        obFinishVisible: ob.step===4,
+        obBack: ()=>this.obBack(), obNext: ()=>this.obNext(), obFinish: ()=>this.finishOnboarding(),
+        obNextDisabled: !this.obCanNext(),
+        ob_unitWeightKg: ob.unitWeight==='kg', ob_unitWeightLb: ob.unitWeight==='lb',
+        setObUnitWeightKg: ()=>this.obSet('unitWeight','kg'), setObUnitWeightLb: ()=>this.obSet('unitWeight','lb'),
+        obUnitWeightKgBtnClass: ob.unitWeight==='kg'?'btn-primary':'btn-secondary',
+        obUnitWeightLbBtnClass: ob.unitWeight==='lb'?'btn-primary':'btn-secondary',
+        ob_unitHeightCm: ob.unitHeight==='cm', ob_unitHeightFt: ob.unitHeight==='ft',
+        setObUnitHeightCm: ()=>this.obSet('unitHeight','cm'), setObUnitHeightFt: ()=>this.obSet('unitHeight','ft'),
+        obUnitHeightCmBtnClass: ob.unitHeight==='cm'?'btn-primary':'btn-secondary',
+        obUnitHeightFtBtnClass: ob.unitHeight==='ft'?'btn-primary':'btn-secondary',
+        ob_genderF: ob.gender==='f', ob_genderM: ob.gender==='m',
+        setObGenderF: ()=>this.obSet('gender','f'), setObGenderM: ()=>this.obSet('gender','m'),
+        ob_birthDate: ob.birthDate, setObBirthDate: e=>this.obSet('birthDate', e.target.value),
+        ob_name: ob.name, setObName: e=>this.obSet('name', e.target.value),
+        ob_heightCm: ob.heightCm, setObHeightCm: e=>this.obSet('heightCm', e.target.value),
+        ob_heightFt: ob.heightFt, setObHeightFt: e=>this.obSet('heightFt', e.target.value),
+        ob_heightIn: ob.heightIn, setObHeightIn: e=>this.obSet('heightIn', e.target.value),
+        ob_weightInput: ob.weightInput, setObWeightInput: e=>this.obSet('weightInput', e.target.value),
+        obWeightUnitLabel: ob.unitWeight==='kg'?'кг':'lb',
+        ob_goalLose: ob.goalType==='lose', ob_goalGain: ob.goalType==='gain', ob_goalMaintain: ob.goalType==='maintain',
+        setObGoalLose: ()=>this.obSet('goalType','lose'), setObGoalGain: ()=>this.obSet('goalType','gain'), setObGoalMaintain: ()=>this.obSet('goalType','maintain'),
+        obShowGoalWeight: ob.goalType!=='maintain',
+        ...(()=>{ const h = ob.unitHeight==='cm' ? parseFloat(ob.heightCm) : ((parseFloat(ob.heightFt)||0)*12+(parseFloat(ob.heightIn)||0))*2.54; const g=parseFloat(ob.goalWeightInput); const gKg = ob.unitWeight==='kg'? g : this.lbToKg(g||0); const w = ob.goalType!=='maintain' ? this.goalBmiWarning(gKg, h) : null; return { obBmiWarnShow: !!w, obBmiWarnText: w||'' }; })(),
+        ob_goalWeightInput: ob.goalWeightInput, setObGoalWeightInput: e=>this.obSet('goalWeightInput', e.target.value),
+        ob_paceSlow: ob.pace===0.25, ob_paceMed: ob.pace===0.5, ob_paceFast: ob.pace===0.75,
+        setObPaceSlow: ()=>this.obSet('pace',0.25), setObPaceMed: ()=>this.obSet('pace',0.5), setObPaceFast: ()=>this.obSet('pace',0.75),
+        obPaceWeightKg: ob.unitWeight==='kg' ? parseFloat(ob.weightInput||0) : this.lbToKg(parseFloat(ob.weightInput||0)||0),
+        obPaceTiers: (()=>{
+          const wKg = ob.unitWeight==='kg' ? parseFloat(ob.weightInput||0) : this.lbToKg(parseFloat(ob.weightInput||0)||0);
+          const tiers = [ {key:'calm',val:0.25,label:'Спокойно'}, {key:'optimal',val:0.5,label:'Оптимально'}, {key:'ok',val:0.75,label:'Допустимо'}, {key:'extreme',val:1.0,label:'Экстремально'} ];
+          return tiers.map(t=>{
+            const i = this.paceInfo(wKg, t.val);
+            return { key:t.key, label:t.label, kgLabel:t.val.toFixed(2).replace(/\.?0+$/,''), pctLabel: i.pct==null?'':` (~${i.pct.toFixed(2)}%)`,
+              checked: ob.paceMode==='preset' && ob.pace===t.val,
+              onSelect: ()=> this.setState(s=>({ ob: Object.assign({}, s.ob, { paceMode:'preset', pace:t.val }) })) };
+          });
+        })(),
+        obPaceCustomMode: ob.paceMode==='custom', obPaceCustomChecked: ob.paceMode==='custom',
+        setObPaceCustomMode: ()=> this.setState(s=>({ ob: Object.assign({}, s.ob, { paceMode:'custom', pace: parseFloat(s.ob.paceCustomInput||0.5)||0.5 }) })),
+        ob_paceCustomInput: ob.paceCustomInput!=null?ob.paceCustomInput:(ob.paceMode==='custom'?ob.pace:''),
+        setObPaceCustomInput: e=> this.setState(s=>({ ob: Object.assign({}, s.ob, { paceCustomInput:e.target.value, pace: parseFloat(e.target.value)||0 }) })),
+        obPaceCustomPct: (()=>{ const wKg = ob.unitWeight==='kg' ? parseFloat(ob.weightInput||0) : this.lbToKg(parseFloat(ob.weightInput||0)||0); const i=this.paceInfo(wKg, ob.pace); return (ob.paceMode==='custom'&&i.pct!=null)?` (~${i.pct.toFixed(2)}%)`:''; })(),
+        obPaceNoneChecked: ob.paceMode==='none',
+        setObPaceNone: ()=> this.setState(s=>({ ob: Object.assign({}, s.ob, { paceMode:'none', pace:null }) })),
+        obPaceWarnShow: ob.goalType==='lose' && ob.paceMode!=='none' && this.paceInfo(ob.unitWeight==='kg'?parseFloat(ob.weightInput||0):this.lbToKg(parseFloat(ob.weightInput||0)||0), ob.pace||0).warn,
+        toggleObPaceInfo: ()=> this.setState(s=>({ ob: Object.assign({}, s.ob, { paceInfoOpen: !s.ob.paceInfoOpen }) })),
+        ob_paceInfoOpen: !!ob.paceInfoOpen,
+        obShowPaceHidden: ob.goalType!=='lose',
+        ob_actSed: ob.activity==='sedentary', ob_actLight: ob.activity==='light', ob_actMod: ob.activity==='moderate', ob_actHigh: ob.activity==='active',
+        setObActSed: ()=>this.obSet('activity','sedentary'), setObActLight: ()=>this.obSet('activity','light'),
+        setObActMod: ()=>this.obSet('activity','moderate'), setObActHigh: ()=>this.obSet('activity','active'),
+      });
+      return base;
+    }
+
+    if(base.isPinlock){
+      Object.assign(base, {
+        pinInputValue: st.pinInput,
+        setPinInputValue: e=>this.setState({ pinInput: e.target.value.replace(/\D/g,'').slice(0,4) }),
+        submitPin: ()=>this.submitPin(),
+        hasPinError: st.pinError,
+      });
+      return base;
+    }
+
+    const profile = st.profile, settings = st.settings;
+    const sorted = this.sortedEntries();
+    const trendSeries = this.computeTrend(sorted);
+    const current = sorted.length? sorted[sorted.length-1].weight : profile.startWeight;
+    const band = this.computeBand(trendSeries);
+    const plateau = this.detectPlateau(trendSeries);
+    const streak = this.computeStreak(sorted);
+    const weekly = this.computeWeeklyAverages(sorted);
+    const monthCmp = this.computeMonthCompare(sorted);
+    const cal = this.computeCalories(profile, current);
+    const bmiNow = this.bmiOf(current, profile.height);
+    const bmiCat = this.categoryFor(bmiNow);
+    const bmiGoal = this.bmiOf(profile.goalWeight, profile.height);
+
+    let progressPct;
+    if(profile.goalType==='maintain'){ progressPct = Math.max(0, 100-Math.min(100, Math.abs(current-profile.goalWeight)/2*100)); }
+    else { const total=profile.goalWeight-profile.startWeight; progressPct = total===0?100:Math.max(0,Math.min(100,(current-profile.startWeight)/total*100)); }
+
+    const startD=new Date(profile.startDate+'T00:00:00');
+    const totalKgAbs=Math.abs(profile.goalWeight-profile.startWeight);
+    const weeksNeeded = profile.pace>0? totalKgAbs/profile.pace : 0;
+    const targetD=new Date(startD); targetD.setDate(targetD.getDate()+Math.round(weeksNeeded*7));
+    const now=new Date();
+    const totalMs=targetD-startD, elapsedMs=now-startD;
+    const timePct = totalMs>0? Math.max(0,Math.min(100, elapsedMs/totalMs*100)) : 0;
+    const daysLeft = Math.max(0, Math.round((targetD-now)/86400000));
+    const daysElapsed = Math.max(1, Math.round((now-startD)/86400000));
+    const avgPerDay = (current-profile.startWeight)/daysElapsed;
+    const avgPerWeek = avgPerDay*7;
+    const remaining = profile.goalWeight-current;
+    const trendLast = trendSeries.length? trendSeries[trendSeries.length-1].trend : current;
+    const hasTrendNote = Math.abs(trendLast-current)>=0.15;
+
+    let insightText;
+    if(plateau.active && settings.showPlateau) insightText = 'Вес держится в пределах ±'+plateau.range+' кг последние '+plateau.days+' дней — похоже на плато. Это нормальная часть пути: тело адаптируется, продолжайте в том же духе.';
+    else if(monthCmp.delta!=null){
+      const word = profile.goalType==='maintain' ? (Math.abs(monthCmp.delta)<1?'остаётся стабильным':'изменился') : (monthCmp.delta<0?'снизился':'вырос');
+      insightText = 'В этом месяце средний вес '+word+(Math.abs(monthCmp.delta)>=0.1? (' на '+Math.abs(monthCmp.delta).toFixed(1)+' кг по сравнению с прошлым месяцем.') : '.');
+    } else insightText = 'Записывайте вес регулярно, чтобы увидеть тенденции и персональные инсайты.';
+
+    Object.assign(base, {
+      isDashboard: st.screen==='dashboard', isGraph: st.screen==='graph', isTools: st.screen==='tools', isSettings: st.screen==='settings', isSettingsAdvanced: st.screen==='settingsAdvanced',
+      goToDashboard: ()=>this.setState({screen:'dashboard'}), goToGraph: ()=>this.setState({screen:'graph'}), goToTools: ()=>this.setState({screen:'tools', toolView:null}), goToSettings: ()=>this.setState({screen:'settings', settingsOpen:null}),
+      navDashboardColor: st.screen==='dashboard' ? 'var(--color-accent-700)' : 'var(--color-text)',
+      navGraphColor: st.screen==='graph' ? 'var(--color-accent-700)' : 'var(--color-text)',
+      navToolsColor: st.screen==='tools' ? 'var(--color-accent-700)' : 'var(--color-text)',
+      navSettingsColor: (st.screen==='settings'||st.screen==='settingsAdvanced') ? 'var(--color-accent-700)' : 'var(--color-text)',
+      openQuickEntry: ()=>this.openQuickEntry(),
+
+      dashStartLabel: this.fmtW(profile.startWeight), dashStartDateLabel: this.fmtDate(profile.startDate,false),
+      dashStartBmiLabel: 'ИМТ '+this.bmiOf(profile.startWeight,profile.height).toFixed(1),
+      isNewLow: sorted.length>2 && current <= Math.min(...sorted.slice(0,-1).map(e=>e.weight)) && profile.goalType!=='gain',
+      dashCurrentLabel: this.fmtW(current), dashCurrentBmiLabel: 'ИМТ '+bmiNow.toFixed(1),
+      dashGoalLabel: this.fmtW(profile.goalWeight), dashGoalBmiLabel: 'ИМТ '+bmiGoal.toFixed(1), dashGoalDateLabel: this.fmtDate(this.isoLocal(targetD),false),
+      ringProgressPct: Math.round(progressPct)+'%', ringDashArray: '251.2', ringDashOffset: String(251.2*(1-progressPct/100)),
+      progressBarWidth: Math.round(progressPct)+'%', progressPctLabel: progressPct.toFixed(1)+'%',
+      timeBarWidth: Math.round(timePct)+'%', daysLeftLabel: daysLeft+' '+this.dayWord(daysLeft)+' осталось',
+      hasTrendNote, trendNote: 'Тренд: '+this.fmtW(trendLast), trendValueLabel: this.fmtW(trendLast),
+      ...(()=>{ const f=this.goalForecast(trendSeries, profile.goalWeight); const open=!!st.forecastInfoOpen; return { forecastLabel:f.label, forecastExplain:f.explain, forecastInfoOpen:open, forecastToggleLabel: open?'Скрыть расчёт':'Как посчитано', toggleForecastInfo:()=>this.setState(s=>({forecastInfoOpen:!s.forecastInfoOpen})) }; })(),
+      ...(()=>{ const n=sorted.length; const jump = n>=2 ? sorted[n-1].weight-sorted[n-2].weight : 0; return { showCycleHint: jump>=0.4 && profile.goalType!=='gain', cycleHintText: '+'+jump.toFixed(1)+' кг с прошлого взвешивания — скорее всего вода, а не жир. Так бывает после солёной еды, тренировки, недосыпа и в определённые дни цикла. Ориентируйтесь на тренд.' }; })(),
+      hasStreak: streak>0, streakLabel: streak+' '+this.dayWord(streak)+' подряд',
+      avgPerDayLabel: this.fmtWSigned(avgPerDay)+'/день', avgPerWeekLabel: this.fmtWSigned(avgPerWeek)+'/нед',
+      remainingLabel: this.fmtW(Math.abs(remaining)),
+      bmiValueLabel: bmiNow.toFixed(1), bmiCategoryLabel: bmiCat.label, bmiCategoryColor: bmiCat.color,
+      recCaloriesLabel: cal.target+' ккал/день',
+      insightText,
+      hasMonthCmp: monthCmp.delta!=null,
+      monthThisLabel: monthCmp.thisAvg!=null? this.fmtW(monthCmp.thisAvg):'—',
+      monthLastLabel: monthCmp.lastAvg!=null? this.fmtW(monthCmp.lastAvg):'—',
+      goToToolBmi: ()=>this.setState({screen:'tools', toolView:'bmi'}),
+
+      graphTabChart: st.graphTab==='chart', graphTabCalendar: st.graphTab==='calendar', graphTabList: st.graphTab==='list',
+      setGraphTabChart: ()=>this.setState({graphTab:'chart'}), setGraphTabCalendar: ()=>this.setState({graphTab:'calendar'}), setGraphTabList: ()=>this.setState({graphTab:'list'}),
+    });
+
+    const rangeDays = { week:7, month:30, '3mo':90, year:365, all:100000 }[st.graphRange];
+    const cutoff = new Date(); cutoff.setDate(cutoff.getDate()-rangeDays);
+    const filtered = st.graphRange==='all' ? trendSeries : trendSeries.filter(e=> new Date(e.date+'T00:00:00') >= cutoff);
+    const chart = filtered.length>=2 ? this.buildChart(filtered, band, profile) : null;
+
+    ['week','month','3mo','year','all'].forEach(k=>{
+      base['range_'+k+'_bg'] = st.graphRange===k ? 'var(--color-accent)' : 'var(--color-surface)';
+      base['range_'+k+'_fg'] = st.graphRange===k ? 'var(--color-bg)' : 'var(--color-text)';
+    });
+
+    Object.assign(base, {
+      rangeWeek: st.graphRange==='week', rangeMonth: st.graphRange==='month', range3mo: st.graphRange==='3mo', rangeYear: st.graphRange==='year', rangeAll: st.graphRange==='all',
+      setRangeWeek: ()=>this.setState({graphRange:'week'}), setRangeMonth: ()=>this.setState({graphRange:'month'}), setRange3mo: ()=>this.setState({graphRange:'3mo'}), setRangeYear: ()=>this.setState({graphRange:'year'}), setRangeAll: ()=>this.setState({graphRange:'all'}),
+      chartHasData: !!chart, chartEmpty: !chart,
+      rawPathD: chart? chart.rawPathD:'', trendPathD: chart? chart.trendPathD:'', bandPathD: chart? chart.bandPathD:'',
+      hasGoalLine: !!(chart&&chart.goalY!=null), goalLineY: chart&&chart.goalY!=null? String(chart.goalY):'0',
+      showTrendLine: settings.showTrendLine, showFluctBand: settings.showFluctBand,
+      chartDateStartLabel: filtered.length? this.fmtDate(filtered[0].date,false):'', chartDateEndLabel: filtered.length? this.fmtDate(filtered[filtered.length-1].date,false):'',
+      plateauChartActive: plateau.active && settings.showPlateau, plateauChartText: plateau.active? ('Плато: ±'+plateau.range+' кг за '+plateau.days+' дн.') : '',
+      weeklyRows: weekly.map((w,i)=>{
+        const prev = weekly[i-1]; const d = prev? w.avg-prev.avg : 0;
+        return { key:w.key, weekLabel:'Нед. от '+this.fmtDate(w.key,false), avgLabel:this.fmtW(w.avg), deltaArrow: d>0.05?'▲':(d<-0.05?'▼':'–'), deltaColor: d>0.05?'var(--color-accent-600)':(d<-0.05?'var(--color-accent-2-600)':'var(--color-neutral-500)') };
+      }),
+      monthCompareThis: monthCmp.thisAvg!=null? this.fmtW(monthCmp.thisAvg):'—',
+      monthCompareLast: monthCmp.lastAvg!=null? this.fmtW(monthCmp.lastAvg):'—',
+      monthCompareDelta: monthCmp.delta!=null? this.fmtWSigned(monthCmp.delta):'—',
+    });
+
+    const calCells = this.buildCalendar(st.calMonthOffset, sorted, settings.firstDayOfWeek, profile.goalType, profile.goalWeight, st.selectedDay);
+    const wdArr = settings.firstDayOfWeek==='mon'? this.WD_MON : this.WD_SUN;
+    const now2=new Date(); const cm=new Date(now2.getFullYear(), now2.getMonth()+st.calMonthOffset, 1);
+    const selEntry = st.selectedDay? sorted.find(e=>e.date===st.selectedDay) : null;
+
+    Object.assign(base, {
+      calWeekdayLabels: wdArr.map((l,i)=>({key:i,label:l})),
+      calMonthLabel: cm.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}),
+      calPrev: ()=>this.setState({calMonthOffset: this.state.calMonthOffset-1, selectedDay:null}),
+      calNext: ()=>this.setState({calMonthOffset: Math.min(0,this.state.calMonthOffset+1), selectedDay:null}),
+      calCells,
+      hasSelectedDayInfo: !!selEntry,
+      selectedDayInfo: selEntry? (this.fmtDate(selEntry.date,true)+': '+this.fmtW(selEntry.weight)+(selEntry.calories?(' · '+selEntry.calories+' ккал'):'')+(selEntry.steps?(' · '+selEntry.steps+' шагов'):'')) : '',
+      journalRows: sorted.slice().reverse().map(e=>{
+        const idx=sorted.findIndex(x=>x.id===e.id);
+        const prevE = idx>0? sorted[idx-1]:null;
+        const d = prevE? e.weight-prevE.weight : 0;
+        const hasMeasure = this.state.measurements.some(m=>m.date===e.date);
+        return {
+          key:e.id, dateLabel:this.fmtDate(e.date,false), weightLabel:this.fmtW(e.weight),
+          deltaLabel: prevE? this.fmtWSigned(d) : '', hasDelta: !!prevE,
+          deltaColor: d>0.05?'var(--color-accent-600)':(d<-0.05?'var(--color-accent-2-600)':'var(--color-neutral-500)'),
+          hasMeasure, onEdit: ()=>this.openEditEntry(e.id),
+        };
+      }),
+      journalEmpty: sorted.length===0,
+    });
+
+    const macroPreset = st.macroPreset;
+    const ratios = { balanced:[0.3,0.3,0.4], highprotein:[0.4,0.3,0.3], lowcarb:[0.35,0.4,0.25] }[macroPreset];
+    const proteinG = Math.round(cal.target*ratios[0]/4), fatG = Math.round(cal.target*ratios[1]/9), carbG = Math.round(cal.target*ratios[2]/4);
+    const ideal = this.computeIdeal(profile);
+    const activityLabels = { sedentary:'малоподвижный', light:'лёгкая активность', moderate:'умеренная активность', active:'высокая активность' };
+    const sortedMeasurements = this.state.measurements.slice().sort((a,b)=>a.date<b.date?-1:1);
+    const lastM = sortedMeasurements[sortedMeasurements.length-1];
+    const prevM = sortedMeasurements[sortedMeasurements.length-2];
+    const mDelta = (key)=> lastM&&prevM&&lastM[key]!=null&&prevM[key]!=null ? lastM[key]-prevM[key] : null;
+
+    Object.assign(base, {
+      toolViewIsNull: !st.toolView, toolViewCalories: st.toolView==='calories', toolViewIdeal: st.toolView==='ideal', toolViewBmi: st.toolView==='bmi', toolViewMeasure: st.toolView==='measure', toolViewBeforeAfter: st.toolView==='beforeafter', toolViewExport: st.toolView==='export',
+      openToolCalories: ()=>this.setState({toolView:'calories'}), openToolIdeal: ()=>this.setState({toolView:'ideal'}), openToolBmi: ()=>this.setState({toolView:'bmi'}), openToolMeasure: ()=>this.setState({toolView:'measure'}), openToolBeforeAfter: ()=>this.setState({toolView:'beforeafter'}), openToolExport: ()=>this.setState({toolView:'export'}),
+      closeToolView: ()=>this.setState({toolView:null}),
+      calBmrLabel: cal.bmr+' ккал', calTdeeLabel: cal.tdee+' ккал', calTargetLabel: cal.target+' ккал',
+      activityCurrentLabel: activityLabels[profile.activity],
+      macroBalanced: macroPreset==='balanced', macroHighProtein: macroPreset==='highprotein', macroLowCarb: macroPreset==='lowcarb',
+      setMacroBalanced: ()=>this.setState({macroPreset:'balanced'}), setMacroHighProtein: ()=>this.setState({macroPreset:'highprotein'}), setMacroLowCarb: ()=>this.setState({macroPreset:'lowcarb'}),
+      proteinGLabel: proteinG+' г', fatGLabel: fatG+' г', carbGLabel: carbG+' г',
+      idealAvgLabel: this.fmtW(ideal.avg), idealRangeLabel: this.fmtW(ideal.low)+' – '+this.fmtW(ideal.high),
+      bmiBigValueLabel: bmiNow.toFixed(1), bmiBigCategoryLabel: bmiCat.label, bmiBigCategoryColor: bmiCat.color,
+      bmiAgeLabel: this.age(profile.birthDate)+' лет', bmiHeightLabel: this.fmtH(profile.height), bmiWeightLabel: this.fmtW(current),
+      bmiMarkerLeft: Math.max(2,Math.min(98, ((bmiNow-14)/(42-14))*100)).toFixed(0)+'%',
+      bmiTableRows: this.bmiCategories().map((c,i)=>({ key:i, label:c.label, range:c.range, color:c.color, weight: bmiCat.label===c.label?'700':'400' })),
+      latestWaistLabel: lastM&&lastM.waist!=null? lastM.waist.toFixed(1)+' см':'—',
+      latestChestLabel: lastM&&lastM.chest!=null? lastM.chest.toFixed(1)+' см':'—',
+      latestHipLabel: lastM&&lastM.hip!=null? lastM.hip.toFixed(1)+' см':'—',
+      openMeasureEntry: ()=>this.openMeasureEntry(),
+      measureRows: sortedMeasurements.slice().reverse().map(m=>({ key:m.id, dateLabel:this.fmtDate(m.date,false), line: [m.waist!=null?('Талия '+m.waist.toFixed(1)):null, m.chest!=null?('Грудь '+m.chest.toFixed(1)):null, m.hip!=null?('Бёдра '+m.hip.toFixed(1)):null].filter(Boolean).join(' · ') })),
+      measureEmpty: sortedMeasurements.length===0,
+      entryCountLabel: sorted.length+' '+this.recordWord(sorted.length),
+      exportCSVHandler: ()=>this.exportCSV(),
+    });
+
+    Object.assign(base, {
+      settingsOpenProfile: st.settingsOpen==='profile', settingsOpenGoal: st.settingsOpen==='goal', settingsOpenUnits: st.settingsOpen==='units', settingsOpenReminders: st.settingsOpen==='reminders',
+      toggleProfileRow: ()=>this.setState({settingsOpen: this.state.settingsOpen==='profile'?null:'profile'}),
+      toggleGoalRow: ()=>this.setState({settingsOpen: this.state.settingsOpen==='goal'?null:'goal'}),
+      toggleUnitsRow: ()=>this.setState({settingsOpen: this.state.settingsOpen==='units'?null:'units'}),
+      toggleRemindersRow: ()=>this.setState({settingsOpen: this.state.settingsOpen==='reminders'?null:'reminders'}),
+      profileNameLabel: profile.name||'Без имени', profileGenderAgeLabel: (profile.gender==='f'?'Женский':'Мужской')+', '+this.age(profile.birthDate)+' лет', profileHeightLabel: this.fmtH(profile.height),
+      setName: e=>this.updateProfile({name:e.target.value}), nameValue: profile.name,
+      genderF: profile.gender==='f', genderM: profile.gender==='m',
+      setGenderF: ()=>this.updateProfile({gender:'f'}), setGenderM: ()=>this.updateProfile({gender:'m'}),
+      birthDateValue: profile.birthDate, setBirthDate: e=>this.updateProfile({birthDate:e.target.value}),
+      heightSettingsValue: settings.unitHeight==='cm'? Math.round(profile.height) : Math.round(this.cmToIn(profile.height)/12*10)/10,
+      setHeightSettings: e=>{ const v=parseFloat(e.target.value)||0; const cm= this.state.settings.unitHeight==='cm'? v : v*30.48; this.updateProfile({height:cm}); },
+      heightSettingsUnitLabel: settings.unitHeight==='cm'?'см':'фут',
+      goalTypeSummaryLabel: profile.goalType==='lose'?'Снижение веса':(profile.goalType==='gain'?'Набор веса':'Поддержание'),
+      goalWeightSummaryLabel: this.fmtW(profile.goalWeight), goalPaceSummaryLabel: profile.pace+' кг/нед',
+      goalLose: profile.goalType==='lose', goalGain: profile.goalType==='gain', goalMaintain: profile.goalType==='maintain',
+      setGoalLose: ()=>this.updateProfile({goalType:'lose'}), setGoalGain: ()=>this.updateProfile({goalType:'gain'}), setGoalMaintain: ()=>this.updateProfile({goalType:'maintain'}),
+      goalWeightSettingsValue: this.fmtWNum(profile.goalWeight),
+      setGoalWeightSettings: e=>{ const v=parseFloat(e.target.value); if(!isNaN(v)){ const kg = this.state.settings.unitWeight==='kg'? v : this.lbToKg(v); this.updateProfile({goalWeight:kg}); } },
+      showGoalWeightSettings: profile.goalType!=='maintain',
+      bmiWarnShowSettings: profile.goalType!=='maintain' && !!this.goalBmiWarning(profile.goalWeight, profile.height),
+      bmiWarnTextSettings: this.goalBmiWarning(profile.goalWeight, profile.height)||'',
+      toolViewSources: st.toolView==='sources', openToolSources: ()=>this.setState({toolView:'sources'}),
+      sourcesList: [
+        { key:'cdc', topic:'Темп снижения веса', title:'CDC — Losing Weight: 0.5–1 кг в неделю', url:'https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html' },
+        { key:'nhlbi', topic:'Темп и дефицит калорий', title:'NHLBI — Aim for a Healthy Weight', url:'https://www.nhlbi.nih.gov/health/educational/lose_wt/index.htm' },
+        { key:'issn', topic:'Темп в % от массы тела', title:'Helms, Aragon, Fitschen. J Int Soc Sports Nutr, 2014', url:'https://pubmed.ncbi.nlm.nih.gov/24864135/' },
+        { key:'who', topic:'Категории ИМТ', title:'ВОЗ — Body mass index (BMI)', url:'https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index' },
+        { key:'msj', topic:'Базовый обмен (BMR)', title:'Mifflin, St Jeor et al. Am J Clin Nutr, 1990', url:'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
+        { key:'hd', topic:'Сглаженный тренд веса', title:'John Walker — The Hacker’s Diet', url:'https://www.fourmilab.ch/hackdiet/' }
+      ],
+      paceSlowSet: profile.pace===0.25, paceMedSet: profile.pace===0.5, paceFastSet: profile.pace===0.75,
+      setPaceSlowSettings: ()=>this.updateProfile({pace:0.25}), setPaceMedSettings: ()=>this.updateProfile({pace:0.5}), setPaceFastSettings: ()=>this.updateProfile({pace:0.75}),
+      paceSlowPctSettings: (()=>{ const i=this.paceInfo(current,0.25); return i.pct==null?'':` (~${i.pct.toFixed(2)}%)`; })(),
+      paceMedPctSettings: (()=>{ const i=this.paceInfo(current,0.5); return i.pct==null?'':` (~${i.pct.toFixed(2)}%)`; })(),
+      paceFastPctSettings: (()=>{ const i=this.paceInfo(current,0.75); return i.pct==null?'':` (~${i.pct.toFixed(2)}%)`; })(),
+      paceWarnShowSettings: this.paceInfo(current, profile.pace).warn,
+      unitWeightKgSet: settings.unitWeight==='kg', unitWeightLbSet: settings.unitWeight==='lb',
+      setUnitWeightKgSettings: ()=>this.updateSettings({unitWeight:'kg'}), setUnitWeightLbSettings: ()=>this.updateSettings({unitWeight:'lb'}),
+      unitHeightCmSet: settings.unitHeight==='cm', unitHeightFtSet: settings.unitHeight==='ft',
+      setUnitHeightCmSettings: ()=>this.updateSettings({unitHeight:'cm'}), setUnitHeightFtSettings: ()=>this.updateSettings({unitHeight:'ft'}),
+      remindersOnBool: settings.remindersOn, toggleReminders: ()=>this.updateSettings({remindersOn: !this.state.settings.remindersOn}),
+      reminderTimeValue: settings.reminderTime, setReminderTime: e=>this.updateSettings({reminderTime:e.target.value}),
+      reminderDayChips: this.WD_MON.map((l,i)=>{
+        const idx=i; const active= settings.reminderDays[idx]===1;
+        return { key:idx, label:l, bg: active?'var(--color-accent)':'var(--color-surface)', fg: active?'var(--color-bg)':'var(--color-text)',
+          onToggle: ()=>{ const nd=this.state.settings.reminderDays.slice(); nd[idx]=nd[idx]?0:1; this.updateSettings({reminderDays:nd}); } };
+      }),
+      firstDayMonSet: settings.firstDayOfWeek==='mon', firstDaySunSet: settings.firstDayOfWeek==='sun',
+      setFirstDayMon: ()=>this.updateSettings({firstDayOfWeek:'mon'}), setFirstDaySun: ()=>this.updateSettings({firstDayOfWeek:'sun'}),
+      pinEnabledBool: settings.pinEnabled,
+      togglePin: ()=>{ if(!this.state.settings.pinEnabled){ this.setState({overlay:'pinSetup', pinSetupDraft:{first:'',confirm:'',stage:1,error:false}}); } else { this.updateSettings({pinEnabled:false, pin:''}); } },
+      hasPinSet: !!settings.pin,
+      changePinHandler: ()=>this.setState({overlay:'pinSetup', pinSetupDraft:{first:'',confirm:'',stage:1,error:false}}),
+      lockNowHandler: ()=>this.lockNow(),
+      showPrivacy: st.overlay==='privacy', openPrivacy: ()=>this.setState({overlay:'privacy'}),
+      showResetConfirm: st.overlay==='resetConfirm', openResetConfirm: ()=>this.setState({overlay:'resetConfirm'}), confirmReset: ()=>this.resetAll(),
+      profilesStubTap: ()=>this.showToast('Несколько профилей — скоро в приложении'),
+      goToAdvancedSettings: ()=>this.setState({screen:'settingsAdvanced'}),
+      backFromAdvanced: ()=>this.setState({screen:'settings'}),
+      showTrendLineBool: settings.showTrendLine, toggleTrendLine: ()=>this.updateSettings({showTrendLine:!this.state.settings.showTrendLine}),
+      showBandBool: settings.showFluctBand, toggleBand: ()=>this.updateSettings({showFluctBand:!this.state.settings.showFluctBand}),
+      showPlateauBool: settings.showPlateau, togglePlateauSetting: ()=>this.updateSettings({showPlateau:!this.state.settings.showPlateau}),
+      aiStubTap: ()=>this.showToast('ИИ-рекомендации в разработке'),
+      scaleStubTap: ()=>this.showToast('Синхронизация с весами в разработке'),
+    });
+
+    Object.assign(base, {
+      overlayQuick: st.overlay==='quickEntry', overlayMeasure: st.overlay==='measureEntry', overlayEdit: st.overlay==='editEntry', overlayPinSetup: st.overlay==='pinSetup',
+      closeOverlayHandler: ()=>this.setState({overlay:null}),
+      quickWeightValue: st.quick.weight, setQuickWeight: e=>this.setState(s=>({quick:Object.assign({},s.quick,{weight:e.target.value})})),
+      quickCaloriesValue: st.quick.calories, setQuickCalories: e=>this.setState(s=>({quick:Object.assign({},s.quick,{calories:e.target.value})})),
+      quickStepsValue: st.quick.steps, setQuickSteps: e=>this.setState(s=>({quick:Object.assign({},s.quick,{steps:e.target.value})})),
+      quickExtraOpen: st.quick.extra, quickExtraClosed: !st.quick.extra,
+      toggleQuickExtra: ()=>this.setState(s=>({quick:Object.assign({},s.quick,{extra:!s.quick.extra})})),
+      quickUnitLabel: settings.unitWeight==='kg'?'кг':'lb',
+      saveQuickEntryHandler: ()=>this.saveQuickEntry(),
+      measureWaistValue: st.measureDraft.waist, setMeasureWaist: e=>this.setState(s=>({measureDraft:Object.assign({},s.measureDraft,{waist:e.target.value})})),
+      measureChestValue: st.measureDraft.chest, setMeasureChest: e=>this.setState(s=>({measureDraft:Object.assign({},s.measureDraft,{chest:e.target.value})})),
+      measureHipValue: st.measureDraft.hip, setMeasureHip: e=>this.setState(s=>({measureDraft:Object.assign({},s.measureDraft,{hip:e.target.value})})),
+      saveMeasureEntryHandler: ()=>this.saveMeasureEntry(),
+      editWeightValue: st.editDraft.weight, setEditWeight: e=>this.setState(s=>({editDraft:Object.assign({},s.editDraft,{weight:e.target.value})})),
+      editDateLabel: st.editDraft.date? this.fmtDate(st.editDraft.date,true):'',
+      saveEditEntryHandler: ()=>this.saveEditEntry(), deleteEditEntryHandler: ()=>this.deleteEditEntry(),
+      pinSetupStage1: st.pinSetupDraft.stage===1, pinSetupStage2: st.pinSetupDraft.stage===2,
+      pinSetupTitle: st.pinSetupDraft.stage===1? 'Придумайте PIN-код':'Повторите PIN-код',
+      pinSetupFirstValue: st.pinSetupDraft.first,
+      setPinSetupFirst: e=>this.setState(s=>({pinSetupDraft:Object.assign({},s.pinSetupDraft,{first:e.target.value.replace(/\D/g,'').slice(0,4)})})),
+      pinSetupConfirmValue: st.pinSetupDraft.confirm,
+      setPinSetupConfirm: e=>this.setState(s=>({pinSetupDraft:Object.assign({},s.pinSetupDraft,{confirm:e.target.value.replace(/\D/g,'').slice(0,4)})})),
+      pinSetupError: st.pinSetupDraft.error,
+      pinSetupNext: ()=>{
+        const d=this.state.pinSetupDraft;
+        if(d.stage===1){ if(d.first.length===4) this.setState({pinSetupDraft:Object.assign({},d,{stage:2})}); }
+        else { if(d.confirm.length===4 && d.confirm===d.first){ this.updateSettings({pinEnabled:true, pin:d.first}); this.setState({overlay:null}); this.showToast('PIN-код установлен'); } else { this.setState({pinSetupDraft:Object.assign({},d,{error:true, confirm:''})}); } }
+      },
+    });
+
+    return base;
+  }
+}
+</script>
+</body>
+</html>
