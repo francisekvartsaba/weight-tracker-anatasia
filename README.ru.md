@@ -97,4 +97,5 @@ design_handoff/         исходный дизайн-пакет и протот
 ## Контакты и лицензия
 
 - Почта: varcabafrancisek@gmail.com · Telegram: [@Franzishek](https://t.me/Franzishek) · GitHub: [francisekvartsaba](https://github.com/francisekvartsaba)
+- Политика конфиденциальности: https://francisekvartsaba.github.io/weight-tracker-anatasia/privacy.html
 - Лицензия: [MIT](LICENSE) © 2026 francisekvartsaba

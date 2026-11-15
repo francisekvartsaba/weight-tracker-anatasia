@@ -97,4 +97,5 @@ Calculations follow public guidance and studies: CDC and NHLBI (weight-loss pace
 ## Contacts and license
 
 - Email: varcabafrancisek@gmail.com · Telegram: [@Franzishek](https://t.me/Franzishek) · GitHub: [francisekvartsaba](https://github.com/francisekvartsaba)
+- Privacy policy: https://francisekvartsaba.github.io/weight-tracker-anatasia/privacy.html#en
 - License: [MIT](LICENSE) © 2026 francisekvartsaba

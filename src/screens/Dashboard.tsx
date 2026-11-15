@@ -6,6 +6,7 @@ import { useFmt, useStore, useT } from '../store';
 import { cycleStatus, cycleWeightNote, fmtDate, isoLocal, num, todayISO } from '../logic';
 import { sendAiInterest } from '../services';
 import { AiShareSheet } from '../AiShare';
+import { TrendAdviceCard } from '../TrendAdviceCard';
 import { Bar, Btn, Divider, Field, Glass, GlassFill, Input, T, Tag } from '../ui';
 import { C, F, FS, R, S, tabular } from '../theme';
 
@@ -130,14 +131,6 @@ export function Dashboard({ editing, setEditing, onMeasure, onOpenBmi, onOpenCal
   const t = useT();
   const [forecastOpen, setForecastOpen] = useState(false);
   const p = d.p;
-
-  // Инсайт недели
-  let insight: string;
-  if (d.plateau.active) insight = t.insightPlateau(d.plateau.range!, d.plateau.days!);
-  else if (d.monthCmp.delta != null) {
-    const kind = p.goalType === 'maintain' ? (Math.abs(d.monthCmp.delta) < 1 ? 'stable' : 'changed') : d.monthCmp.delta < 0 ? 'down' : 'up';
-    insight = t.insightMonth(kind, Math.abs(d.monthCmp.delta) >= 0.1 ? f.w(Math.abs(d.monthCmp.delta)) : null);
-  } else insight = t.insightEmpty;
 
   const header = (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingRight: 56, minHeight: 44 }}>
@@ -278,6 +271,9 @@ export function Dashboard({ editing, setEditing, onMeasure, onOpenBmi, onOpenCal
         </View>
       </Glass>
 
+      {/* Динамика за неделю и месяц: по плану ли, вода это или реальный набор, как вернуться в траекторию */}
+      <TrendAdviceCard />
+
       {/* Сетка 2×2 + ИМТ */}
       <Glass style={{ gap: S.l }}>
         <View style={{ flexDirection: 'row', gap: 16 }}>
@@ -321,11 +317,6 @@ export function Dashboard({ editing, setEditing, onMeasure, onOpenBmi, onOpenCal
           <T v="caption" style={{ color: C.text3, fontSize: 12, lineHeight: 17 }}>{t.calDisclaimer}</T>
         </Glass>
       ) : null}
-
-      <Glass>
-        <T v="caption">{t.weekInsight}</T>
-        <T v="body">{insight}</T>
-      </Glass>
 
       {d.monthCmp.delta != null ? (
         <Glass style={{ flexDirection: 'row' }}>

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Трекер веса",
     "slug": "weight-tracker-anatasia",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -12,7 +12,8 @@
       "bundleIdentifier": "com.anatasia.weighttracker",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Чтобы выбрать фото для фона или раздела «До и после». Фото остаются на устройстве."
-      }
+      },
+      "buildNumber": "2"
     },
     "android": {
       "package": "com.anatasia.weighttracker",
@@ -28,7 +29,8 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.WRITE_EXTERNAL_STORAGE"
-      ]
+      ],
+      "versionCode": 2
     },
     "web": {
       "favicon": "./assets/favicon.png"

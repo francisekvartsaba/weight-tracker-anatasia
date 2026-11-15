@@ -357,6 +357,92 @@ export function cycleDayMark(iso: string, cfg: CycleCfg, st: CycleStatus | null)
   return null;
 }
 
+// ---------- оценка динамики: неделя и месяц ----------
+// Тренд (EMA) уже отфильтровывает разовые скачки воды, поэтому устойчивый рост тренда — это реальное изменение веса.
+export interface TrendWindow { days: number; perWeek: number; delta: number; points: number }
+
+/** Наклон тренда за последние `days` дней (МНК по точкам тренда), кг/нед и изменение за окно. */
+export function trendWindow(trend: TrendPoint[], days: number, today = todayISO()): TrendWindow | null {
+  const from = addDaysISO(today, -(days - 1));
+  const pts = trend.filter((e) => e.date >= from && e.date <= today);
+  const minPts = days <= 7 ? 3 : 5, minSpan = days <= 7 ? 4 : 14;
+  if (pts.length < minPts || diffDaysISO(pts[0].date, pts[pts.length - 1].date) < minSpan) return null;
+  const xs = pts.map((e) => diffDaysISO(from, e.date)), ys = pts.map((e) => e.trend);
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let sxx = 0, sxy = 0;
+  xs.forEach((x, i) => { sxx += (x - mx) ** 2; sxy += (x - mx) * (ys[i] - my); });
+  const slope = sxx ? sxy / sxx : 0; // кг/день
+  return { days, perWeek: slope * 7, delta: slope * days, points: pts.length };
+}
+
+export type AdviceState =
+  | 'noData' | 'reached' | 'onTrack' | 'slow' | 'stall' | 'tooFast'
+  | 'awayWeek' | 'awayWeekCycle' | 'awayMonth' | 'maintainOk' | 'maintainDrift';
+export type AdviceLevel = 'good' | 'ok' | 'watch' | 'off';
+
+export interface TrendAdvice {
+  state: AdviceState; level: AdviceLevel;
+  week: TrendWindow | null; month: TrendWindow | null;
+  expectedPerWeek: number | null; // плановый темп, кг/нед со знаком
+  planToday: number | null; behind: number | null; // отставание от плана на сегодня, кг (>0 — отстаёте, <0 — опережаете)
+  catchUpPace: number | null; // какой темп нужен, чтобы успеть к дате цели
+  newTargetDate: string | null; // куда сдвинется цель при плановом темпе
+  targetDate: string | null; drift: number | null; // для «Баланса»: отклонение тренда от целевого веса
+}
+
+/**
+ * Оценка динамики относительно цели. Пороги:
+ * — «уходит от цели» за неделю: тренд ≥ 0.2 кг/нед в обратную сторону; за месяц: ≥ 0.15 кг/нед устойчиво (≈0.6 кг/мес);
+ * — плато: |темп| ≤ 0.1 кг/нед; медленно: меньше половины планового темпа;
+ * — слишком быстро (похудение): > 1% массы тела в неделю (и не меньше 1 кг/нед).
+ */
+export function trendAdvice(p: Profile, trend: TrendPoint[], cycle: CycleStatus | null, today = todayISO()): TrendAdvice {
+  const week = trendWindow(trend, 7, today), month = trendWindow(trend, 30, today);
+  const base: TrendAdvice = { state: 'noData', level: 'ok', week, month, expectedPerWeek: null, planToday: null, behind: null, catchUpPace: null, newTargetDate: null, targetDate: null, drift: null };
+  if (!trend.length || p.goalWeight == null || (!week && !month)) return base;
+  const now = trend[trend.length - 1].trend;
+  const goal = p.goalWeight;
+
+  if (p.goalType === 'maintain') {
+    const drift = now - goal;
+    const m = month ?? week!;
+    const driftingAway = Math.abs(drift) > 1.5 || (Math.abs(m.delta) > 1 && Math.sign(m.delta) === Math.sign(drift));
+    return { ...base, drift, state: driftingAway ? 'maintainDrift' : 'maintainOk', level: driftingAway ? (Math.abs(drift) > 2.5 ? 'off' : 'watch') : 'good' };
+  }
+
+  const dir = p.goalType === 'lose' ? -1 : 1; // знак движения к цели
+  if (dir * (goal - now) <= 0.2) return { ...base, state: 'reached', level: 'good' };
+  const pace = p.pace && p.pace > 0 ? p.pace : 0.25;
+  const expectedPerWeek = dir * pace;
+  // Сравнение с планом на сегодня и путь назад в траекторию
+  const planToday = planWeightOn(today, p);
+  const target = planTargetDate(p);
+  let behind: number | null = null, catchUpPace: number | null = null, newTargetDate: string | null = null;
+  const targetIso = target ? isoLocal(target) : null;
+  if (planToday != null) {
+    behind = dir === -1 ? now - planToday : planToday - now;
+    if (behind > 0.5) {
+      const left = Math.abs(goal - now);
+      const weeksLeft = targetIso ? diffDaysISO(today, targetIso) / 7 : 0;
+      const need = weeksLeft > 0 ? left / weeksLeft : Infinity;
+      if (need <= Math.min(1, now * 0.01)) catchUpPace = need;
+      else newTargetDate = addDaysISO(today, Math.round((left / pace) * 7));
+    }
+  }
+  const prog = (w: TrendWindow | null) => (w ? dir * w.perWeek : null); // >0 — движение к цели, кг/нед
+  const pw = prog(week), pm = prog(month);
+  const res = { ...base, expectedPerWeek, planToday, behind, catchUpPace, newTargetDate, targetDate: targetIso };
+  const cyclePhase = cycle && (cycle.phase === 'premenstrual' || (cycle.phase === 'menstrual' && cycle.day <= 5));
+
+  if (pm != null && pm <= -0.15 && (pw == null || pw <= 0)) return { ...res, state: 'awayMonth', level: 'off' };
+  if (pw != null && pw <= -0.2) return { ...res, state: cyclePhase ? 'awayWeekCycle' : 'awayWeek', level: cyclePhase ? 'ok' : 'watch' };
+  const cur = pw ?? pm!;
+  if (dir === -1 && cur > Math.max(1, now * 0.01)) return { ...res, state: 'tooFast', level: 'watch' };
+  if (Math.abs(cur) <= 0.1) return { ...res, state: 'stall', level: behind != null && behind > 1 ? 'watch' : 'ok' };
+  if (cur < pace * 0.5) return { ...res, state: 'slow', level: 'ok' };
+  return { ...res, state: 'onTrack', level: 'good' };
+}
+
 // ---------- календарь ----------
 export const CAL_COLORS = {
   onPlanBig: 'rgba(83,213,60,0.78)',
