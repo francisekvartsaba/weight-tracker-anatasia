@@ -10,6 +10,8 @@ import { Unbounded_700Bold } from '@expo-google-fonts/unbounded/700Bold';
 import { StoreProvider, useStore } from './src/store';
 import { BackgroundLayer } from './src/Background';
 import { BgMenu } from './src/BgMenu';
+import { useLayout } from './src/layout';
+import { PrivacyConsent } from './src/PrivacyConsent';
 import { INTRO_BG, Intro } from './src/Intro';
 import { BlurTargetCtx, Toast } from './src/ui';
 import { TabBar, Screen, TAB_ORDER } from './src/TabBar';
@@ -69,6 +71,7 @@ function Root() {
     return onError(() => { if (!bannerShown.current) { bannerShown.current = true; setErrBanner('now'); } });
   }, []);
   const { width } = useWindowDimensions();
+  const lay = useLayout();
 
   const toast = useCallback((m: string) => {
     setToastMsg(m);
@@ -167,7 +170,7 @@ function Root() {
           <>
             <Animated.View style={{ flex: 1, opacity: swipeOpacity, transform: [{ translateX: swipeX }] }} {...pan.panHandlers}>
               <ScrollView ref={scrollRef} style={{ flex: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingHorizontal: 20, paddingTop: insets.top + 18, paddingBottom: TABBAR_HEIGHT + insets.bottom + 48 }}>
+                contentContainerStyle={{ paddingLeft: lay.padL, paddingRight: lay.padR, paddingTop: insets.top + 18, paddingBottom: TABBAR_HEIGHT + insets.bottom + 48 }}>
                 {content}
               </ScrollView>
             </Animated.View>
@@ -176,10 +179,11 @@ function Root() {
           </>
         )}
 
-        {phase !== 'loading' && <BgMenu top={insets.top + 16} />}
+        {phase !== 'loading' && <BgMenu top={insets.top + 16} right={24 + lay.sideR} />}
         {errBanner ? <ErrorBanner kind={errBanner} onSend={() => { setErrBanner(null); setReportOpen(true); }} onDismiss={() => setErrBanner(null)} /> : null}
         <ErrorReportSheet visible={reportOpen} onClose={() => setReportOpen(false)} toast={toast} />
         <Toast msg={toastMsg} bottom={TABBAR_HEIGHT + insets.bottom + 40} />
+        <PrivacyConsent />
       </View>
     </BlurTargetCtx.Provider>
   );

@@ -1,5 +1,6 @@
 // Отчёт об ошибке: окно отправки, баннер «Отправить отчёт?» и экран-заглушка при сбое отрисовки.
 import React, { useEffect, useState } from 'react';
+import { useLayout } from './layout';
 import { Linking, Pressable, ScrollView, Share, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bug, X } from 'lucide-react-native';
@@ -50,8 +51,9 @@ export function ErrorReportSheet({ visible, onClose, toast }: { visible: boolean
 export function ErrorBanner({ kind, onSend, onDismiss }: { kind: 'now' | 'crash'; onSend: () => void; onDismiss: () => void }) {
   const t = useT();
   const insets = useSafeAreaInsets();
+  const lay = useLayout(16);
   return (
-    <View style={{ position: 'absolute', left: 16, right: 16, top: insets.top + 8, zIndex: 60, borderRadius: R.card, overflow: 'hidden' }}>
+    <View style={{ position: 'absolute', left: lay.padL, right: lay.padR, top: insets.top + 8, zIndex: 60, borderRadius: R.card, overflow: 'hidden' }}>
       <GlassFill radius={R.card} strong intensity={60} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, paddingLeft: 16, backgroundColor: 'rgba(3,40,18,0.55)' }}>
         <Bug color={C.warn} size={18} strokeWidth={2.5} />

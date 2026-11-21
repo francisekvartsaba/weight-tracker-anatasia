@@ -46,3 +46,6 @@ yarn-error.*
 # built apps
 *.apk
 *.aab
+
+# signing keys (never commit)
+*.keystore

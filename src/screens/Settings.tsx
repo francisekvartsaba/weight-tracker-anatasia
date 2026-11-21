@@ -8,7 +8,7 @@ import { Activity, Gender, GoalType, age, cmToIn, generateDemo, goalBmiWarning, 
 import { remindersSupported, syncReminders } from '../services';
 import { BackHeader, Btn, DateInput, Dialog, Field, Glass, Input, RadioRow, Row, Seg, T, Tag, Toggle } from '../ui';
 import { LANG_NAMES, LangSetting } from '../i18n';
-import { FEEDBACK_EMAIL } from '../config';
+import { FEEDBACK_EMAIL, privacyUrlFor } from '../config';
 import { SOURCES } from '../sources';
 import { C, F, FS } from '../theme';
 
@@ -245,7 +245,10 @@ export function Settings({ onAdvanced, onPinSetup, onLock, onReportError, toast 
 
       <Dialog visible={privacy} title={t.privacy} onClose={() => setPrivacy(false)}
         body={t.privacyText}
-        actions={[{ title: t.gotIt, onPress: () => setPrivacy(false) }]} />
+        actions={[
+          { title: t.privacyFull, variant: 'secondary', onPress: () => { setPrivacy(false); Linking.openURL(privacyUrlFor(lang)).catch(() => toast(t.linkFailed)); } },
+          { title: t.gotIt, onPress: () => setPrivacy(false) },
+        ]} />
       <Dialog visible={resetAsk} title={t.resetAsk} onClose={() => setResetAsk(false)}
         body={t.resetText}
         actions={[{ title: t.cancel, variant: 'secondary', onPress: () => setResetAsk(false) }, { title: t.reset, onPress: async () => { setResetAsk(false); await syncReminders(false, '09:00', []); await resetAll(); } }]} />

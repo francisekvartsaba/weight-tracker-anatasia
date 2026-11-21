@@ -1,12 +1,13 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 import {
-  Animated, KeyboardAvoidingView, Modal, Platform, Pressable, StyleProp, StyleSheet, Switch, Text, TextInput,
+  Animated, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleProp, StyleSheet, Switch, Text, TextInput,
   TextInputProps, TextStyle, View, ViewStyle,
 } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ChevronLeft, X } from 'lucide-react-native';
 import { C, F, FS, R, S, shadowCard, tabular } from './theme';
+import { SHEET_MAX } from './layout';
 import { useT } from './store';
 
 // ---------------------------------------------------------------------------
@@ -280,10 +281,11 @@ export function Sheet({ visible, title, onClose, children }: { visible: boolean;
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end' }}>
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: C.scrim }]} onPress={onClose} accessibilityLabel={t.close} />
-        <View style={{ borderTopLeftRadius: R.sheet, borderTopRightRadius: R.sheet, overflow: 'hidden' }}>
+        <View style={{ borderTopLeftRadius: R.sheet, borderTopRightRadius: R.sheet, overflow: 'hidden', width: '100%', maxWidth: SHEET_MAX, alignSelf: 'center', maxHeight: '94%' }}>
           <BlurView intensity={60} tint="dark" style={StyleSheet.absoluteFill} {...(Platform.OS === 'android' ? { blurMethod: 'none' as const } : {})} />
           <View style={[StyleSheet.absoluteFill, { backgroundColor: Platform.OS === 'android' ? 'rgba(7,72,36,0.94)' : 'rgba(255,255,255,0.10)', borderTopWidth: 1, borderColor: C.glassHighlight, borderTopLeftRadius: R.sheet, borderTopRightRadius: R.sheet }]} />
-          <View style={{ padding: S.xl, paddingBottom: S.xl + insets.bottom, gap: S.l }}>
+          <ScrollView bounces={false} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ padding: S.xl, paddingBottom: S.xl + insets.bottom, gap: S.l }}>
             <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.35)', marginTop: -8 }} />
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <T v="h2">{title}</T>
@@ -292,15 +294,15 @@ export function Sheet({ visible, title, onClose, children }: { visible: boolean;
               </Pressable>
             </View>
             {children}
-          </View>
+          </ScrollView>
         </View>
       </KeyboardAvoidingView>
     </Modal>
   );
 }
 
-export function Dialog({ visible, title, body, onClose, actions, children }: {
-  visible: boolean; title: string; body?: string; onClose: () => void; children?: React.ReactNode;
+export function Dialog({ visible, title, body, onClose, actions, children, after }: {
+  visible: boolean; title: string; body?: string; onClose: () => void; children?: React.ReactNode; after?: React.ReactNode;
   actions: { title: string; onPress: () => void; variant?: 'primary' | 'secondary' }[];
 }) {
   const t = useT();
@@ -318,6 +320,7 @@ export function Dialog({ visible, title, body, onClose, actions, children }: {
             <View style={{ flexDirection: 'row', gap: S.s }}>
               {actions.map((a) => <Btn key={a.title} title={a.title} onPress={a.onPress} variant={a.variant || 'primary'} style={{ flex: 1 }} />)}
             </View>
+            {after}
           </View>
         </View>
       </KeyboardAvoidingView>

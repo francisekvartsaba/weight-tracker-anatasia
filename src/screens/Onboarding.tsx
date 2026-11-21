@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useLayout } from '../layout';
+import { useImportFlow } from '../ImportFlow';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ChevronLeft } from 'lucide-react-native';
@@ -12,7 +14,11 @@ const PACE_VALUES = [0.25, 0.5, 0.75, 1.0];
 
 export function Onboarding() {
   const insets = useSafeAreaInsets();
-  const { setProfile, updateSettings, addTodayEntry, lang } = useStore();
+  const lay = useLayout(24);
+  const { setProfile, updateSettings, addTodayEntry, lang, entries } = useStore();
+  // Можно начать с файла: резервная копия сразу открывает приложение, таблица CSV — подгружает историю веса
+  const [ioMsg, setIoMsg] = useState<string | null>(null);
+  const imp = useImportFlow('onboarding', setIoMsg, (n) => setIoMsg(t.io.onbCsvLoaded(n, t.records(n))));
   const t = useT();
   const [step, setStep] = useState(0);
   const [unitWeight, setUnitWeight] = useState<'kg' | 'lb'>('kg');
@@ -41,16 +47,21 @@ export function Onboarding() {
   }, [unitHeight, heightCm, heightFt, heightIn]);
   const goalKg = useMemo(() => { const v = num(goalInput); return v > 0 ? toKg(v) : null; }, [goalInput, unitWeight]);
   const bmiWarn = goalType !== 'maintain' ? goalBmiWarning(goalKg, heightVal) : null;
-  const paceWarn = goalType === 'lose' && paceMode !== 'none' && paceInfo(weightKg, pace).warn;
+  // Если вес не ввели, но загрузили историю — берём последнее взвешивание
+  const lastKg = entries.length ? entries[entries.length - 1].weight : null;
+  const curKg = weightKg ?? lastKg;
+  const paceWarn = goalType === 'lose' && paceMode !== 'none' && paceInfo(curKg, pace).warn;
 
   const canNext = step === 2 ? !!birthDate : step === 3 ? goalType === 'maintain' || (goalKg != null && goalKg > 0) : true;
 
   const finish = () => {
     const profile: Profile = {
       name: name.trim(), gender, birthDate, height: heightVal, goalType,
-      goalWeight: goalType === 'maintain' ? weightKg : goalKg,
+      goalWeight: goalType === 'maintain' ? (curKg != null ? Math.round(curKg * 10) / 10 : null) : goalKg,
       pace: goalType === 'lose' ? (paceMode === 'none' ? null : pace) : goalType === 'gain' ? 0.5 : null,
-      activity, startWeight: weightKg != null ? Math.round(weightKg * 10) / 10 : null, startDate: weightKg != null ? todayISO() : null,
+      activity,
+      startWeight: entries.length ? entries[0].weight : weightKg != null ? Math.round(weightKg * 10) / 10 : null,
+      startDate: entries.length ? entries[0].date : weightKg != null ? todayISO() : null,
     };
     updateSettings({ unitWeight, unitHeight });
     setProfile(profile);
@@ -77,7 +88,7 @@ export function Onboarding() {
         </View>
       </View>
 
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, padding: 24, gap: 22 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingVertical: 24, paddingLeft: lay.padL, paddingRight: lay.padR, gap: 22 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {step === 0 && (
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18, paddingBottom: 40 }}>
             <View style={{ width: 88, height: 88, borderRadius: 44, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
@@ -203,8 +214,14 @@ export function Onboarding() {
       </ScrollView>
 
       {/* Главное действие — в нижней трети экрана */}
-      <View style={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 16) + 10 }}>
-        {step === 0 && <Btn title={t.start} onPress={() => setStep(1)} />}
+      <View style={{ paddingLeft: lay.padL, paddingRight: lay.padR, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 16) + 10 }}>
+        {step === 0 && (
+          <View style={{ gap: 8 }}>
+            {ioMsg ? <T v="caption" style={{ textAlign: 'center', color: C.text }}>{ioMsg}</T> : null}
+            <Btn title={t.start} onPress={() => setStep(1)} />
+            <Btn title={t.io.onbRestore} variant="ghost" onPress={imp.start} disabled={imp.busy} style={{ alignSelf: "center" }} />
+          </View>
+        )}
         {step > 0 && step < 4 && <Btn title={t.next} disabled={!canNext} onPress={() => canNext && setStep((s) => s + 1)} />}
         {step === 4 && <Btn title={t.startTracking} onPress={finish} />}
       </View>

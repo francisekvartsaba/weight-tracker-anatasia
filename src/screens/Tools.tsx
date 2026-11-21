@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Image, Linking, Pressable, View } from 'react-native';
-import { BookOpen, CalendarHeart, Calculator, ChevronRight, Download, Gauge, ImagePlus, Images, Leaf, Ruler } from 'lucide-react-native';
+import { Archive, BookOpen, CalendarHeart, Calculator, ChevronRight, Download, Gauge, ImagePlus, Images, Leaf, Ruler, Upload } from 'lucide-react-native';
 import { CycleTool } from './Cycle';
 import { SOURCES } from '../sources';
 import { useDerived } from '../derived';
 import { useFmt, useStore, useT } from '../store';
 import { BMI_CATEGORIES, MACROS, MacroPreset, activityLabel, age, computeIdeal, fmtDate } from '../logic';
 import { exportCSV, pickAndKeepImage } from '../services';
+import { exportBackup } from '../backup';
+import { useImportFlow } from '../ImportFlow';
 import { BackHeader, Btn, Divider, Glass, Row, Seg, T, Toggle } from '../ui';
 import { C, F, R, tabular } from '../theme';
 
@@ -217,19 +219,49 @@ export function Tools({ view, setView, onAddMeasure, toast }: { view: ToolView; 
     );
   }
 
-  // export
+  // export & import
+  return <ExportImport onBack={back} toast={toast} />;
+}
+
+function ExportImport({ onBack, toast }: { onBack: () => void; toast: (m: string) => void }) {
+  const t = useT();
+  const d = useDerived();
+  const store = useStore();
+  const imp = useImportFlow('app', toast);
+  const saveBackup = async () => {
+    try {
+      const r = await exportBackup(store, t.io.backupDialog);
+      toast(r === 'unavailable' ? t.shareUnavailable : r === 'downloaded' ? t.io.backupDownloaded : t.io.backupReady);
+    } catch { toast(t.io.backupFailed); }
+  };
   return (
     <View style={{ gap: 12 }}>
-      <BackHeader title={t.exportTitle} onBack={back} />
-      <Glass style={{ alignItems: 'center', gap: 10 }}>
-        <Download color={C.accent} size={30} strokeWidth={2.75} />
+      <BackHeader title={t.exportTitle} onBack={onBack} />
+      <Glass style={{ gap: 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Archive color={C.accent} size={22} strokeWidth={2.75} />
+          <T v="h2" style={{ flex: 1 }}>{t.io.backupTitle}</T>
+        </View>
+        <T v="caption">{t.io.backupText}</T>
+        <T v="caption" style={{ color: C.text3 }}>{t.io.backupNote}</T>
+        <Btn title={t.io.saveBackup} onPress={saveBackup} disabled={!store.profile} />
+        <Btn title={t.io.restore} variant="secondary" onPress={imp.start} disabled={imp.busy}
+          icon={<Upload color={C.text} size={18} strokeWidth={2.75} />} />
+        <T v="caption" style={{ color: C.text3 }}>{t.io.restoreHint}</T>
+      </Glass>
+      <Glass style={{ gap: 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Download color={C.accent} size={22} strokeWidth={2.75} />
+          <T v="h2" style={{ flex: 1 }}>{t.io.csvTitle}</T>
+        </View>
         <T v="caption">{t.readyToExport(d.sorted.length)}</T>
-        <Btn title={t.downloadCsv} style={{ alignSelf: 'stretch' }} disabled={!d.sorted.length}
+        <Btn title={t.downloadCsv} variant="secondary" disabled={!d.sorted.length}
           onPress={async () => {
             try { const r = await exportCSV(d.sorted); toast(r === 'unavailable' ? t.shareUnavailable : r === 'downloaded' ? t.csvDownloaded : t.csvReady); }
             catch { toast(t.csvFailed); }
           }} />
       </Glass>
+      {imp.dialogs}
     </View>
   );
 }

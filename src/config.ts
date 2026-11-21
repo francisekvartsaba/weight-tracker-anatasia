@@ -12,3 +12,8 @@ export const FEEDBACK_EMAIL = 'varcabafrancisek@gmail.com';
 export const ABACUS_URL = 'https://abacus.jasoncameron.dev';
 export const ABACUS_NAMESPACE = 'anatasia-weight';
 export const wantAiKey = (lang: string) => `want-ai-${lang}`;
+
+/** Полная политика конфиденциальности (GitHub Pages, папка docs/). */
+export const PRIVACY_URL = 'https://francisekvartsaba.github.io/weight-tracker-anatasia/privacy.html';
+/** Ссылка на политику на языке приложения (разделы страницы: #ru, #en, #zh). */
+export const privacyUrlFor = (lang: string) => `${PRIVACY_URL}#${lang === 'ru' || lang === 'zh' ? lang : 'en'}`;

@@ -34,7 +34,14 @@ export const BG_PRESETS: Preset[] = [
   // Новые варианты добавлены в конец, чтобы сохранённый bgIndex у пользователей не сдвинулся
   { id: 'anime-girls', kind: 'image', src: require('../assets/bg/bg-anime-girls.jpg') },
   { id: 'knight-cat', kind: 'image', src: require('../assets/bg/bg-knight-cat.jpg') },
+  { id: 'golden', kind: 'image', src: require('../assets/bg/bg-golden.jpg') },
+  { id: 'swan', kind: 'image', src: require('../assets/bg/bg-swan.jpg') },
+  { id: 'rain-kitten', kind: 'image', src: require('../assets/bg/bg-rain-kitten.jpg') },
+  { id: 'night-window', kind: 'image', src: require('../assets/bg/bg-night-window.jpg') },
 ];
+
+/** Порядок в меню фонов: сначала картинки, затем цветовые фоны. Индексы в BG_PRESETS не меняем — по ним хранится выбор. */
+export const BG_MENU_ORDER: string[] = ['golden', 'swan', 'rain-kitten', 'night-window', 'knight-cat', 'green', 'red', 'blue', 'techno', 'anime', 'anime-girls'];
 
 /** Базовый зелёный градиент из README (запасной, когда фото не задано). */
 const FALLBACK = {

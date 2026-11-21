@@ -5,6 +5,7 @@ import { ChartLine, House, Plus, SlidersVertical, Wrench } from 'lucide-react-na
 import { GlassFill } from './ui';
 import { useT } from './store';
 import { C, F, TABBAR_HEIGHT } from './theme';
+import { SHEET_MAX } from './layout';
 
 export type Screen = 'dashboard' | 'graph' | 'tools' | 'settings';
 /** Порядок вкладок — для свайпов влево/вправо. */
@@ -36,7 +37,8 @@ export function TabBar({ active, onChange, onAdd }: { active: Screen; onChange: 
     <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 20 }} pointerEvents="box-none">
       <View style={{ borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' }}>
         <GlassFill radius={24} intensity={50} />
-        <View accessibilityRole="tablist" style={{ height: TABBAR_HEIGHT + insets.bottom, paddingBottom: insets.bottom, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8 }}>
+        <View accessibilityRole="tablist" style={{ height: TABBAR_HEIGHT + insets.bottom, paddingBottom: insets.bottom, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8,
+          width: '100%', maxWidth: SHEET_MAX, alignSelf: 'center' }}>
           {item(TABS[0])}
           {item(TABS[1])}
           <View style={{ width: 64 }} />

@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Entry, Measurement, Profile, kgToLb, cmToIn, newId, todayISO, sortEntries } from './logic';
 import { Dict, Lang, LangSetting, dictFor, resolveLang, setCurrentLang } from './i18n';
+import type { Backup } from './backup';
 
 export interface Settings {
   unitWeight: 'kg' | 'lb';
@@ -30,6 +31,7 @@ export interface Settings {
   cycleStarts: string[]; // даты начала менструаций (YYYY-MM-DD)
   cycleLength: number; // длина цикла, если отмечено меньше двух начал
   periodLength: number; // длительность менструации
+  privacyAccepted: boolean; // пользователь принял политику конфиденциальности при первом запуске
 }
 
 export interface Photos { before: string | null; after: string | null }
@@ -46,7 +48,7 @@ export const defaultSettings = (): Settings => ({
   unitWeight: 'kg', unitHeight: 'cm', firstDayOfWeek: 'mon', remindersOn: false, reminderTime: '09:00',
   reminderDays: [1, 1, 1, 1, 1, 1, 1], pinEnabled: false, pin: '', showTrendLine: true, showFluctBand: true, showPlateau: true,
   bgMode: 'preset', bgIndex: 0, customBgUri: null, bgOpacity: 1, language: 'auto', showCaloriesHome: false, aiWanted: false, aiWantPending: null,
-  cycleEnabled: false, cyclePrompted: false, cycleStarts: [], cycleLength: 28, periodLength: 5,
+  cycleEnabled: false, cyclePrompted: false, cycleStarts: [], cycleLength: 28, periodLength: 5, privacyAccepted: false,
 });
 
 const emptyData = (): Data => ({ profile: null, entries: [], measurements: [], settings: defaultSettings(), photos: { before: null, after: null } });
@@ -67,6 +69,8 @@ interface Ctx extends Data {
   replaceEntries: (entries: Entry[]) => void;
   addTodayMeasurement: (m: Omit<Measurement, 'id' | 'date'>) => void;
   resetAll: () => Promise<void>;
+  /** Восстановить резервную копию: заменяет профиль, записи, замеры и настройки (PIN, своё фото фона и фото «до/после» остаются). */
+  restoreBackup: (b: Backup) => void;
 }
 
 const StoreCtx = createContext<Ctx | null>(null);
@@ -143,6 +147,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return { ...d, measurements: [...d.measurements.filter((x) => x.date !== iso), { id: newId('m'), date: iso, ...m }] };
     }), []);
 
+  const restoreBackup = useCallback((b: Backup) =>
+    setData((d) => {
+      const entries = sortEntries(b.entries);
+      let profile = b.profile;
+      if (profile && profile.startWeight == null && entries.length) profile = { ...profile, startWeight: entries[0].weight, startDate: entries[0].date };
+      const keep = { pin: d.settings.pin, pinEnabled: d.settings.pinEnabled, customBgUri: d.settings.customBgUri, aiWantPending: d.settings.aiWantPending, privacyAccepted: d.settings.privacyAccepted };
+      const bgMode = d.settings.bgMode === 'custom' && d.settings.customBgUri ? 'custom' as const : (b.settings.bgMode ?? 'preset');
+      return { ...d, profile, entries, measurements: b.measurements, settings: { ...defaultSettings(), ...b.settings, ...keep, bgMode } };
+    }), []);
+
   const resetAll = useCallback(async () => {
     await AsyncStorage.removeItem(STORE_KEY).catch(() => {});
     skipSave.current = true;
@@ -150,8 +164,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo<Ctx>(() => ({
-    ...data, loaded, lang, setProfile, updateProfile, updateSettings, setPhotos, addTodayEntry, editEntry, deleteEntry, replaceEntries, addTodayMeasurement, resetAll,
-  }), [data, loaded, lang, setProfile, updateProfile, updateSettings, setPhotos, addTodayEntry, editEntry, deleteEntry, replaceEntries, addTodayMeasurement, resetAll]);
+    ...data, loaded, lang, setProfile, updateProfile, updateSettings, setPhotos, addTodayEntry, editEntry, deleteEntry, replaceEntries, addTodayMeasurement, resetAll, restoreBackup,
+  }), [data, loaded, lang, setProfile, updateProfile, updateSettings, setPhotos, addTodayEntry, editEntry, deleteEntry, replaceEntries, addTodayMeasurement, resetAll, restoreBackup]);
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }
