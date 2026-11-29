@@ -5,7 +5,7 @@ import * as Sharing from 'expo-sharing';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { File, Directory, Paths } from 'expo-file-system';
 import type { Entry } from './logic';
-import { getLang, tr } from './i18n';
+import { tr } from './i18n';
 import { ABACUS_NAMESPACE, ABACUS_URL, wantAiKey } from './config';
 
 /** Выбрать фото из галереи и скопировать в папку приложения (кэш пикера может очиститься). */
@@ -101,11 +101,21 @@ export async function syncReminders(on: boolean, time: string, days: number[]): 
 }
 
 // ---------- интерес к ИИ-рекомендациям ----------
+/** Язык телефона для счётчика «Хочу»: ru, en, zh или other — все остальные языки вместе. */
+export function voteLang(): string {
+  try {
+    const l = Intl.DateTimeFormat().resolvedOptions().locale.toLowerCase().slice(0, 2);
+    return l === "ru" || l === "en" || l === "zh" ? l : "other";
+  } catch {
+    return "other";
+  }
+}
+
 /**
  * «Хочу ИИ-рекомендации»: +1 к анонимному счётчику своего языка. Ничего, кроме самого запроса, не отправляется.
  * Возвращает true, если счётчик принял голос.
  */
-export async function sendAiInterest(lang: string = getLang()): Promise<boolean> {
+export async function sendAiInterest(lang: string = voteLang()): Promise<boolean> {
   try {
     const res = await fetch(`${ABACUS_URL}/hit/${ABACUS_NAMESPACE}/${wantAiKey(lang)}`);
     return res.ok;

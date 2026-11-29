@@ -4,7 +4,7 @@ import { Check, ChevronRight, Flame, Pencil, Ruler, Share2, Sparkles, Utensils, 
 import { useDerived } from '../derived';
 import { useFmt, useStore, useT } from '../store';
 import { cycleStatus, cycleWeightNote, fmtDate, isoLocal, num, todayISO } from '../logic';
-import { sendAiInterest } from '../services';
+import { sendAiInterest, voteLang } from '../services';
 import { AiShareSheet } from '../AiShare';
 import { TrendAdviceCard } from '../TrendAdviceCard';
 import { Bar, Btn, Divider, Field, Glass, GlassFill, Input, T, Tag } from '../ui';
@@ -116,7 +116,7 @@ export function Dashboard({ editing, setEditing, onMeasure, onOpenBmi, onOpenCal
 }) {
   const d = useDerived();
   const f = useFmt();
-  const { settings, updateSettings, lang } = useStore();
+  const { settings, updateSettings } = useStore();
   const [aiShareOpen, setAiShareOpen] = useState(false);
   // Цикл: текущая фаза и комментарий к росту веса
   const cycle = cycleStatus(settings);
@@ -124,9 +124,10 @@ export function Dashboard({ editing, setEditing, onMeasure, onOpenBmi, onOpenCal
   // Голос засчитываем сразу; если сети нет — App.tsx дошлёт его при следующем запуске
   const wantAi = async () => {
     if (settings.aiWanted) return;
-    updateSettings({ aiWanted: true, aiWantPending: lang });
+    const vl = voteLang();
+    updateSettings({ aiWanted: true, aiWantPending: vl });
     toast(t.wantThanks);
-    if (await sendAiInterest(lang)) updateSettings({ aiWantPending: null });
+    if (await sendAiInterest(vl)) updateSettings({ aiWantPending: null });
   };
   const t = useT();
   const [forecastOpen, setForecastOpen] = useState(false);
