@@ -10,45 +10,49 @@
   body {
     margin: 0; min-height: 100vh; padding: 32px 20px;
     font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #fff;
-    background: linear-gradient(160deg, #58D83E 0%, #24AD3B 38%, #087333 70%, #03451F 100%) fixed;
+    background: linear-gradient(160deg, #1f4d3a 0%, #2B2350 55%, #4E3A7A 100%) fixed;
   }
-  main { max-width: 440px; margin: 0 auto; display: grid; gap: 14px; }
+  main { max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
   h1 { font-size: 22px; line-height: 1.25; margin: 0 0 4px; font-weight: 650; }
+  h2 { font-size: 17px; margin: 0; font-weight: 650; }
   .sub { color: rgba(255,255,255,.72); font-size: 13px; margin: 0; }
   .card {
     background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.20); border-top-color: rgba(255,255,255,.34);
     border-radius: 24px; padding: 20px; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
   }
   .total { text-align: center; }
-  .total .n { font-size: 56px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+  .n { font-size: 56px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
   .label { color: rgba(255,255,255,.72); font-size: 13px; }
-  .rows { display: grid; gap: 0; padding: 4px 20px; }
-  .row { display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-top: 1px solid rgba(255,255,255,.2); }
-  .row:first-child { border-top: 0; }
-  .row b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .app { display: grid; gap: 6px; }
+  .app .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .app .head b { font-size: 32px; font-variant-numeric: tabular-nums; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .row { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-top: 1px solid rgba(255,255,255,.2); }
+  .row b { font-size: 18px; font-variant-numeric: tabular-nums; }
   .row a { color: rgba(255,255,255,.5); font-size: 12px; margin-left: 8px; text-decoration: none; }
   button {
     width: 100%; min-height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28);
-    background: #28B83F; color: #fff; font: 600 15px/1 inherit; cursor: pointer;
+    background: #B14F8E; color: #fff; font: 600 15px/1 inherit; cursor: pointer;
   }
   button:disabled { opacity: .6; }
   .err { color: #ffe4a8; font-size: 13px; }
-  .note { color: rgba(255,255,255,.5); font-size: 12px; }
+  .note { color: rgba(255,255,255,.5); font-size: 12px; margin: 0; }
 </style>
 </head>
 <body>
 <main>
   <div>
     <h1>Интерес к ИИ-рекомендациям</h1>
-    <p class="sub">Сколько раз нажали «Хочу» в «Трекере веса от Anatasia»</p>
+    <p class="sub">Сколько раз нажали «Хочу» в приложениях Anatasia</p>
   </div>
 
   <section class="card total">
     <div class="n" id="total">…</div>
-    <div class="label">всего голосов</div>
+    <div class="label">всего голосов в двух приложениях</div>
   </section>
 
-  <section class="card rows" id="rows"></section>
+  <div class="apps" id="apps"></div>
 
   <button id="refresh">Обновить</button>
   <p class="err" id="err" hidden></p>
@@ -58,24 +62,28 @@
 
 <script>
   const BASE = 'https://abacus.jasoncameron.dev';
-  const NS = 'anatasia-weight';
+  const APPS = [
+    { ns: 'anatasia-weight', name: 'Трекер веса', color: '#53D53C' },
+    { ns: 'anatasia-cycle', name: 'Календарь цикла', color: '#ffd3e2' },
+  ];
   const LANGS = [
     { code: 'ru', name: 'Русский' },
     { code: 'en', name: 'English' },
     { code: 'zh', name: '中文' },
   ];
 
-  const rows = document.getElementById('rows');
-  LANGS.forEach(({ code, name }) => {
-    const r = document.createElement('div');
-    r.className = 'row';
-    r.innerHTML = `<span>${name}<a href="${BASE}/get/${NS}/want-ai-${code}" target="_blank" rel="noopener">ссылка</a></span><b id="v-${code}">…</b>`;
-    rows.appendChild(r);
+  const box = document.getElementById('apps');
+  APPS.forEach((a) => {
+    const c = document.createElement('section');
+    c.className = 'card app';
+    c.innerHTML = `<div class="head"><h2><span class="dot" style="background:${a.color}"></span>${a.name}</h2><b id="t-${a.ns}">…</b></div>` +
+      LANGS.map((l) => `<div class="row"><span>${l.name}<a href="${BASE}/get/${a.ns}/want-ai-${l.code}" target="_blank" rel="noopener">ссылка</a></span><b id="v-${a.ns}-${l.code}">…</b></div>`).join('');
+    box.appendChild(c);
   });
 
   // 404 = счётчик ещё не создан (никто не нажимал) → 0
-  async function getCount(code) {
-    const res = await fetch(`${BASE}/get/${NS}/want-ai-${code}`);
+  async function getCount(ns, code) {
+    const res = await fetch(`${BASE}/get/${ns}/want-ai-${code}`);
     if (res.status === 404) return 0;
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const j = await res.json();
@@ -87,9 +95,14 @@
     const err = document.getElementById('err');
     btn.disabled = true; err.hidden = true;
     try {
-      const values = await Promise.all(LANGS.map((l) => getCount(l.code)));
       let total = 0;
-      LANGS.forEach((l, i) => { document.getElementById('v-' + l.code).textContent = values[i]; total += values[i]; });
+      for (const a of APPS) {
+        const values = await Promise.all(LANGS.map((l) => getCount(a.ns, l.code)));
+        let sum = 0;
+        LANGS.forEach((l, i) => { document.getElementById(`v-${a.ns}-${l.code}`).textContent = values[i]; sum += values[i]; });
+        document.getElementById('t-' + a.ns).textContent = sum;
+        total += sum;
+      }
       document.getElementById('total').textContent = total;
       document.getElementById('updated').textContent = 'Обновлено: ' + new Date().toLocaleString('ru-RU');
     } catch (e) {
